@@ -8,7 +8,7 @@ import { useI18n } from '../i18n';
 import { useAuth } from '../context/AuthContext';
 import { LoginScreen } from '../screens/LoginScreen';
 import { HomeScreen } from '../screens/HomeScreen';
-import { ExploreScreen } from '../screens/ExploreScreen';
+import { FriendsScreen } from '../screens/FriendsScreen';
 import { SettingsScreen } from '../screens/SettingsScreen';
 import { SymbolLevelScreen } from '../screens/SymbolLevelScreen';
 import { TimerScreen } from '../screens/TimerScreen';
@@ -47,7 +47,7 @@ function MainTabs() {
         tabBarIcon: ({ color, size }) => {
           const icons = {
             Home: 'home-outline',
-            Explore: 'search-outline',
+            Friends: 'people-outline',
             Timer: 'timer-outline',
             Settings: 'settings-outline',
           };
@@ -56,8 +56,8 @@ function MainTabs() {
       })}
     >
       <Tab.Screen name="Home" component={HomeScreen} />
-      <Tab.Screen name="Explore" component={ExploreScreen} />
       <Tab.Screen name="Timer" component={TimerScreen} />
+      <Tab.Screen name="Friends" component={FriendsScreen} />
       <Tab.Screen name="Settings" component={SettingsScreen} />
     </Tab.Navigator>
   );
