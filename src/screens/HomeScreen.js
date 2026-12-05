@@ -1,13 +1,12 @@
 import { Fragment } from 'react';
-import { ScrollView } from 'react-native';
 import { librarySections } from '../data/content';
-import { NavRow, Screen, SectionLabel, TabTitle } from '../components/Screen';
+import { NavRow, PageScroll, Screen, SectionLabel, TabTitle } from '../components/Screen';
 
 export function HomeScreen({ navigation }) {
   return (
     <Screen withHomeInset>
       <TabTitle kicker="Library" title="Study" />
-      <ScrollView contentContainerStyle={{ paddingBottom: 24 }}>
+      <PageScroll contentContainerStyle={{ paddingBottom: 24 }}>
         {librarySections.map((section) => (
           <Fragment key={section.title}>
             <SectionLabel>{section.title}</SectionLabel>
@@ -22,7 +21,7 @@ export function HomeScreen({ navigation }) {
             ))}
           </Fragment>
         ))}
-      </ScrollView>
+      </PageScroll>
     </Screen>
   );
 }

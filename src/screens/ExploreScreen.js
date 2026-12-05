@@ -24,6 +24,7 @@ export function ExploreScreen({ navigation }) {
         />
       </View>
       <FlatList
+        style={{ flex: 1 }}
         data={results}
         keyExtractor={(item) => item.id}
         keyboardShouldPersistTaps="handled"

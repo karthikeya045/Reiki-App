@@ -5,7 +5,7 @@ import { CountdownCircleTimer } from 'react-native-countdown-circle-timer';
 import { useAudioPlayer } from 'expo-audio';
 import { colors, radius, space } from '../theme';
 import { usePreferences } from '../context/PreferencesContext';
-import { Screen, TabTitle } from '../components/Screen';
+import { Screen, TabTitle, PageScroll } from '../components/Screen';
 
 const bell = require('../../assets/audio/bellsound.mp3');
 
@@ -49,6 +49,7 @@ export function TimerScreen() {
   return (
     <Screen withHomeInset>
       <TabTitle kicker="Practice" title="Timer" />
+      <PageScroll contentContainerStyle={styles.scroll}>
       <View style={styles.body}>
         <Text style={styles.progress}>
           {finished ? 'Session complete' : `Position ${positionIndex + 1} of ${positionCount}`}
@@ -117,6 +118,7 @@ export function TimerScreen() {
           </Pressable>
         </View>
       </View>
+      </PageScroll>
     </Screen>
   );
 }
@@ -144,7 +146,8 @@ function Field({ label, value, minimum, maximum, disabled, onChange }) {
 }
 
 const styles = StyleSheet.create({
-  body: { flex: 1, alignItems: 'center', paddingHorizontal: space.md },
+  body: { alignItems: 'center', paddingHorizontal: space.md, width: '100%' },
+  scroll: { paddingBottom: space.xl, alignItems: 'center' },
   progress: { color: colors.muted, marginBottom: space.md, fontWeight: '600' },
   clock: { fontSize: 48, fontWeight: '700', color: colors.primary },
   field: { width: '100%', marginTop: space.md },

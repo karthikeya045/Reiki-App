@@ -1,9 +1,9 @@
 import { Fragment } from 'react';
-import { ScrollView, StyleSheet, Text } from 'react-native';
+import { StyleSheet, Text } from 'react-native';
 import { colors, space } from '../theme';
 import { prayerSections } from '../data/content';
 import { usePreferences } from '../context/PreferencesContext';
-import { Screen, ScreenHeader } from '../components/Screen';
+import { PageScroll, Screen, ScreenHeader } from '../components/Screen';
 
 export function PrayerScreen({ navigation }) {
   const { fontSize } = usePreferences();
@@ -11,7 +11,7 @@ export function PrayerScreen({ navigation }) {
   return (
     <Screen>
       <ScreenHeader title="Precepts" onBack={() => navigation.goBack()} />
-      <ScrollView contentContainerStyle={styles.content}>
+      <PageScroll contentContainerStyle={styles.content}>
         {prayerSections.map((section) => (
           <Fragment key={section.id}>
             <Text style={[styles.heading, { fontSize: fontSize + 4 }]}>{section.title}</Text>
@@ -22,7 +22,7 @@ export function PrayerScreen({ navigation }) {
             ))}
           </Fragment>
         ))}
-      </ScrollView>
+      </PageScroll>
     </Screen>
   );
 }

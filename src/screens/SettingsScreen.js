@@ -1,9 +1,9 @@
 import React from 'react';
-import { Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Switch, Text, View } from 'react-native';
 import { colors, radius, space } from '../theme';
 import { useAuth } from '../context/AuthContext';
 import { usePreferences } from '../context/PreferencesContext';
-import { Screen, SectionLabel, TabTitle } from '../components/Screen';
+import { PageScroll, Screen, SectionLabel, TabTitle } from '../components/Screen';
 
 export function SettingsScreen() {
   const { user, signOut } = useAuth();
@@ -21,7 +21,7 @@ export function SettingsScreen() {
   return (
     <Screen withHomeInset>
       <TabTitle kicker="App" title="Settings" />
-      <ScrollView contentContainerStyle={styles.list}>
+      <PageScroll contentContainerStyle={styles.list}>
         <SectionLabel>Practice</SectionLabel>
         <View style={styles.card}>
           <View style={styles.switchRow}>
@@ -84,7 +84,7 @@ export function SettingsScreen() {
             A study notebook. It does not perform attunements and it is not medical advice.
           </Text>
         </View>
-      </ScrollView>
+      </PageScroll>
     </Screen>
   );
 }

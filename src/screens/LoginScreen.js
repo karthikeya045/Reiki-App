@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { colors, radius, space } from '../theme';
 import { useAuth } from '../context/AuthContext';
-import { Screen } from '../components/Screen';
+import { Screen, PageScroll } from '../components/Screen';
 
 export function LoginScreen() {
   const { signIn, register, demoEmail, demoPassword } = useAuth();
@@ -17,7 +17,8 @@ export function LoginScreen() {
   };
 
   return (
-    <Screen style={styles.screen}>
+    <Screen>
+      <PageScroll contentContainerStyle={styles.scroll}>
       <Text style={styles.kicker}>Reiki</Text>
       <Text style={styles.title}>Study notebook</Text>
       <Text style={styles.lead}>
@@ -63,12 +64,18 @@ export function LoginScreen() {
         </Text>
       </Pressable>
       <Text style={styles.hint}>Practice sign-in: {demoEmail} / {demoPassword}</Text>
+      </PageScroll>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { paddingHorizontal: space.lg, justifyContent: 'center' },
+  scroll: {
+    flexGrow: 1,
+    justifyContent: 'center',
+    paddingHorizontal: space.lg,
+    paddingBottom: space.xl,
+  },
   kicker: {
     color: colors.accent,
     fontWeight: '700',

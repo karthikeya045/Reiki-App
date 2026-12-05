@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { colors, radius, space, type } from '../theme';
+import { PageScroll } from './Screen';
 
 export function SymbolGallery({ level, initialSymbolId }) {
   const initialIndex = level.symbols.findIndex((item) => item.id === initialSymbolId);
@@ -18,7 +19,7 @@ export function SymbolGallery({ level, initialSymbolId }) {
   };
 
   return (
-    <ScrollView contentContainerStyle={styles.copy}>
+    <PageScroll contentContainerStyle={styles.copy}>
       <Text style={styles.summary}>{level.summary}</Text>
       <View style={styles.frame}>
         <Image
@@ -38,6 +39,7 @@ export function SymbolGallery({ level, initialSymbolId }) {
       ))}
       <ScrollView
         horizontal
+        nestedScrollEnabled
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={styles.thumbs}
       >
@@ -58,7 +60,7 @@ export function SymbolGallery({ level, initialSymbolId }) {
           );
         })}
       </ScrollView>
-    </ScrollView>
+    </PageScroll>
   );
 }
 

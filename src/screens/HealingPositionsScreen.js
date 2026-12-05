@@ -1,9 +1,9 @@
 import React from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { colors, radius, space } from '../theme';
 import { healingPositions } from '../data/content';
 import { usePreferences } from '../context/PreferencesContext';
-import { Screen, ScreenHeader } from '../components/Screen';
+import { PageScroll, Screen, ScreenHeader } from '../components/Screen';
 
 export function HealingPositionsScreen({ navigation, route }) {
   const { fontSize } = usePreferences();
@@ -12,10 +12,10 @@ export function HealingPositionsScreen({ navigation, route }) {
   return (
     <Screen>
       <ScreenHeader title="24 positions" onBack={() => navigation.goBack()} />
-      <Text style={styles.intro}>
-        A study sequence of twelve front positions and twelve back positions. Hold each for a few minutes. This is a practice map, not a medical treatment plan.
-      </Text>
-      <ScrollView contentContainerStyle={styles.list}>
+      <PageScroll contentContainerStyle={styles.list}>
+        <Text style={styles.intro}>
+          A study sequence of twelve front positions and twelve back positions. Hold each for a few minutes. This is a practice map, not a medical treatment plan.
+        </Text>
         {healingPositions.map((item, index) => {
           const highlighted = item.id === focusId;
           return (
@@ -29,13 +29,13 @@ export function HealingPositionsScreen({ navigation, route }) {
             </View>
           );
         })}
-      </ScrollView>
+      </PageScroll>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  intro: { color: colors.muted, paddingHorizontal: space.md, marginBottom: space.sm, lineHeight: 20 },
+  intro: { color: colors.muted, marginBottom: space.sm, lineHeight: 20 },
   list: { padding: space.md, paddingBottom: space.xl },
   row: {
     flexDirection: 'row',

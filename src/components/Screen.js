@@ -1,5 +1,5 @@
 import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { colors, radius, space, type } from '../theme';
@@ -44,6 +44,22 @@ export function ScreenHeader({ title, onBack }) {
   );
 }
 
+export function PageScroll({ children, contentContainerStyle, horizontal = false }) {
+  return (
+    <ScrollView
+      style={styles.fill}
+      horizontal={horizontal}
+      nestedScrollEnabled
+      keyboardShouldPersistTaps="handled"
+      showsVerticalScrollIndicator={!horizontal}
+      showsHorizontalScrollIndicator={horizontal}
+      contentContainerStyle={contentContainerStyle}
+    >
+      {children}
+    </ScrollView>
+  );
+}
+
 export function SectionLabel({ children }) {
   return <Text style={styles.section}>{children}</Text>;
 }
@@ -71,7 +87,12 @@ export function NavRow({ icon, title, detail, onPress }) {
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
+    overflow: 'hidden',
     backgroundColor: colors.background,
+  },
+  fill: {
+    flex: 1,
+    minHeight: 0,
   },
   tabTitle: {
     paddingHorizontal: space.md,

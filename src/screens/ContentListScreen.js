@@ -1,9 +1,9 @@
 import React, { useMemo, useState } from 'react';
-import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { StyleSheet, Text, TextInput, View } from 'react-native';
 import { colors, radius, space } from '../theme';
 import { techniques, treatments } from '../data/content';
 import { usePreferences } from '../context/PreferencesContext';
-import { Screen, ScreenHeader } from '../components/Screen';
+import { PageScroll, Screen, ScreenHeader } from '../components/Screen';
 
 const libraries = {
   techniques: { title: 'Techniques', items: techniques },
@@ -38,7 +38,7 @@ export function ContentListScreen({ navigation, route }) {
         style={styles.search}
         accessibilityLabel={`Search ${library.title}`}
       />
-      <ScrollView contentContainerStyle={styles.list}>
+      <PageScroll contentContainerStyle={styles.list}>
         {visible.map((item) => (
           <View key={item.id} style={[styles.card, item.id === focusId && styles.focused]}>
             <Text style={[styles.cardTitle, { fontSize: fontSize + 2 }]}>{item.title}</Text>
@@ -46,7 +46,7 @@ export function ContentListScreen({ navigation, route }) {
           </View>
         ))}
         {visible.length === 0 ? <Text style={styles.empty}>No matches.</Text> : null}
-      </ScrollView>
+      </PageScroll>
     </Screen>
   );
 }

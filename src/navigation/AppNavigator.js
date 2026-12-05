@@ -76,7 +76,12 @@ export function AppNavigator() {
 
   return (
     <NavigationContainer theme={navigationTheme}>
-      <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Navigator
+        screenOptions={{
+          headerShown: false,
+          cardStyle: { flex: 1, overflow: 'hidden' },
+        }}
+      >
         {user ? (
           <>
             <Stack.Screen name="Main" component={MainTabs} />
