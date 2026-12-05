@@ -10,8 +10,8 @@ export const symbolLevels = [
         image: require('../../assets/symbols/cho-ku-rei.png'),
         summary: 'The power symbol. A common translation of the name is “Place the power of the universe here.”',
         points: [
-          'The mark is a horizontal stroke, a vertical stroke, and a spiral.',
-          'Some classes draw the spiral clockwise and some anticlockwise. This picture uses the anticlockwise coil.',
+          'Stroke 1 runs left to right across the top. Stroke 2 runs down from that corner. Stroke 3 coils anticlockwise from the bottom of the vertical line.',
+          'Some classes draw the spiral clockwise. This picture follows the anticlockwise order.',
           'Draw or visualise it to focus on one place, often at the start and end of a hand position.',
           'It is a study focus, not a medical device.',
         ],
