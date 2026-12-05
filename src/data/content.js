@@ -173,16 +173,31 @@ export const prayerSections = [
   },
 ];
 
-export const homeModules = [
-  { title: 'Reiki Level 1', screen: 'SymbolLevel', params: { levelId: 'reiki-1' }, color: '#4c3f91' },
-  { title: 'Reiki Level 2', screen: 'SymbolLevel', params: { levelId: 'reiki-2' }, color: '#1c7c9c' },
-  { title: 'Karuna 1', screen: 'SymbolLevel', params: { levelId: 'karuna-1' }, color: '#3d9a6a' },
-  { title: 'Karuna 2', screen: 'SymbolLevel', params: { levelId: 'karuna-2' }, color: '#c4564a' },
-  { title: '24 positions', screen: 'HealingPositions', color: '#8e7cc3' },
-  { title: 'Timer', screen: 'Timer', color: '#1c6f9a' },
-  { title: 'Techniques', screen: 'ContentList', params: { kind: 'techniques' }, color: '#3d6f9a' },
-  { title: 'Treatments', screen: 'ContentList', params: { kind: 'treatments' }, color: '#b56b2b' },
-  { title: 'Precepts', screen: 'Prayer', color: '#6b4c7a' },
-  { title: 'Chakras', screen: 'Chakras', color: '#2f7d6d' },
-  { title: 'Session focus', screen: 'Tokens', color: '#8a5a44' },
+export const librarySections = [
+  {
+    title: 'Symbols',
+    items: [
+      { title: 'Reiki Level 1', detail: 'Cho Ku Rei, Sei He Ki, Hon Sha Ze Sho Nen', icon: 'leaf-outline', screen: 'SymbolLevel', params: { levelId: 'reiki-1' } },
+      { title: 'Reiki Level 2', detail: 'Master symbols in this study set', icon: 'bookmark-outline', screen: 'SymbolLevel', params: { levelId: 'reiki-2' } },
+      { title: 'Karuna Level 1', detail: 'Zonar, Halu, Harth, Rama', icon: 'heart-outline', screen: 'SymbolLevel', params: { levelId: 'karuna-1' } },
+      { title: 'Karuna Level 2', detail: 'Further and extended symbols', icon: 'albums-outline', screen: 'SymbolLevel', params: { levelId: 'karuna-2' } },
+    ],
+  },
+  {
+    title: 'Practice',
+    items: [
+      { title: 'Session timer', detail: 'Time each hand position', icon: 'timer-outline', screen: 'Timer' },
+      { title: '24 positions', detail: 'Front and back hand placements', icon: 'body-outline', screen: 'HealingPositions' },
+      { title: 'Techniques', detail: 'Preparation and scanning', icon: 'list-outline', screen: 'ContentList', params: { kind: 'techniques' } },
+      { title: 'Treatments', detail: 'Self, chair, table, and distance', icon: 'people-outline', screen: 'ContentList', params: { kind: 'treatments' } },
+    ],
+  },
+  {
+    title: 'Reference',
+    items: [
+      { title: 'Precepts', detail: 'Telugu and English', icon: 'book-outline', screen: 'Prayer' },
+      { title: 'Chakras', detail: 'Seven study centres', icon: 'ellipse-outline', screen: 'Chakras' },
+      { title: 'Session focus', detail: 'Name, photo, object, or stone', icon: 'image-outline', screen: 'Tokens' },
+    ],
+  },
 ];

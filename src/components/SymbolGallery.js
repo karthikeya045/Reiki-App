@@ -18,26 +18,24 @@ export function SymbolGallery({ level, initialSymbolId }) {
   };
 
   return (
-    <View style={styles.wrap}>
+    <ScrollView contentContainerStyle={styles.copy}>
       <Text style={styles.summary}>{level.summary}</Text>
-      <Image
-        source={symbol.image}
-        style={styles.mainImage}
-        resizeMode="contain"
-        accessibilityLabel={symbol.name}
-        onError={() => setImageFailed(true)}
-      />
+      <View style={styles.frame}>
+        <Image
+          source={symbol.image}
+          style={styles.mainImage}
+          resizeMode="contain"
+          accessibilityLabel={symbol.name}
+          onError={() => setImageFailed(true)}
+        />
+      </View>
       {imageFailed ? <Text style={styles.error}>This image could not be shown.</Text> : null}
       <Text style={styles.count}>{selected + 1} of {level.symbols.length}</Text>
-
-      <ScrollView contentContainerStyle={styles.copy}>
-        <Text style={styles.name}>{symbol.name}</Text>
-        <Text style={styles.body}>{symbol.summary}</Text>
-        {symbol.points.map((point) => (
-          <Text key={point} style={styles.point}>• {point}</Text>
-        ))}
-      </ScrollView>
-
+      <Text style={styles.name}>{symbol.name}</Text>
+      <Text style={styles.body}>{symbol.summary}</Text>
+      {symbol.points.map((point) => (
+        <Text key={point} style={styles.point}>{point}</Text>
+      ))}
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
@@ -60,34 +58,32 @@ export function SymbolGallery({ level, initialSymbolId }) {
           );
         })}
       </ScrollView>
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  wrap: { flex: 1 },
   summary: {
     color: colors.muted,
-    textAlign: 'center',
-    marginHorizontal: space.lg,
-    marginBottom: space.sm,
+    lineHeight: 20,
+    marginBottom: space.md,
   },
-  mainImage: {
-    width: 220,
-    height: 220,
+  frame: {
     alignSelf: 'center',
     backgroundColor: colors.surface,
-    borderRadius: radius.md,
+    borderRadius: radius.lg,
     borderWidth: 1,
     borderColor: colors.line,
+    padding: space.md,
   },
-  error: { color: colors.danger, textAlign: 'center', marginTop: space.xs },
-  count: { textAlign: 'center', color: colors.muted, marginTop: space.xs, fontSize: type.label },
-  copy: { padding: space.md, paddingBottom: 120 },
-  name: { fontSize: 20, fontWeight: '700', color: colors.text, textAlign: 'center' },
-  body: { marginTop: space.sm, color: colors.text, lineHeight: 22, textAlign: 'center' },
+  mainImage: { width: 220, height: 220 },
+  error: { color: colors.danger, marginTop: space.sm },
+  count: { color: colors.accent, marginTop: space.md, fontSize: type.label, fontWeight: '700' },
+  copy: { padding: space.md, paddingBottom: space.xl },
+  name: { marginTop: space.xs, fontSize: 24, fontWeight: '700', color: colors.text },
+  body: { marginTop: space.sm, color: colors.text, lineHeight: 22 },
   point: { marginTop: space.sm, color: colors.muted, lineHeight: 22 },
-  thumbs: { paddingHorizontal: space.md, paddingBottom: space.md, gap: space.sm },
+  thumbs: { paddingTop: space.lg, gap: space.sm },
   thumbButton: {
     width: 76,
     borderRadius: radius.sm,

@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Slider from '@react-native-community/slider';
 import { CountdownCircleTimer } from 'react-native-countdown-circle-timer';
 import { useAudioPlayer } from 'expo-audio';
 import { colors, radius, space } from '../theme';
-import { Screen, ScreenHeader } from '../components/Screen';
+import { usePreferences } from '../context/PreferencesContext';
+import { Screen, TabTitle } from '../components/Screen';
 
 const bell = require('../../assets/audio/bellsound.mp3');
 
@@ -14,18 +15,26 @@ function formatClock(totalSeconds) {
   return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
 }
 
-export function TimerScreen({ navigation }) {
+export function TimerScreen() {
   const player = useAudioPlayer(bell);
-  const [minutes, setMinutes] = useState(3);
-  const [positionCount, setPositionCount] = useState(8);
+  const { bellEnabled, defaultMinutes, defaultPositions } = usePreferences();
+  const [minutes, setMinutes] = useState(defaultMinutes);
+  const [positionCount, setPositionCount] = useState(defaultPositions);
   const [positionIndex, setPositionIndex] = useState(0);
   const [running, setRunning] = useState(false);
   const [roundKey, setRoundKey] = useState(0);
   const [finished, setFinished] = useState(false);
 
+  useEffect(() => {
+    if (running) return;
+    setMinutes(defaultMinutes);
+    setPositionCount(defaultPositions);
+  }, [defaultMinutes, defaultPositions]);
+
   const duration = minutes * 60;
 
   const playBell = () => {
+    if (!bellEnabled) return;
     player.seekTo(0);
     player.play();
   };
@@ -38,8 +47,8 @@ export function TimerScreen({ navigation }) {
   };
 
   return (
-    <Screen>
-      <ScreenHeader title="Session timer" onBack={() => navigation.goBack()} />
+    <Screen withHomeInset>
+      <TabTitle kicker="Practice" title="Timer" />
       <View style={styles.body}>
         <Text style={styles.progress}>
           {finished ? 'Session complete' : `Position ${positionIndex + 1} of ${positionCount}`}

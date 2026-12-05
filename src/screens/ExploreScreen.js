@@ -1,8 +1,8 @@
 import React, { useMemo, useState } from 'react';
-import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { FlatList, StyleSheet, Text, TextInput, View } from 'react-native';
 import { colors, radius, space } from '../theme';
 import { buildSearchIndex, filterSearchIndex } from '../data/searchIndex';
-import { Screen } from '../components/Screen';
+import { NavRow, Screen, TabTitle } from '../components/Screen';
 
 export function ExploreScreen({ navigation }) {
   const [query, setQuery] = useState('');
@@ -10,16 +10,17 @@ export function ExploreScreen({ navigation }) {
   const results = useMemo(() => filterSearchIndex(index, query), [index, query]);
 
   return (
-    <Screen>
-      <View style={styles.heading}>
-        <Text style={styles.title}>Explore</Text>
+    <Screen withHomeInset>
+      <TabTitle kicker="Library" title="Explore" />
+      <View style={styles.searchWrap}>
         <TextInput
           value={query}
           onChangeText={setQuery}
-          placeholder="Search symbols, positions, techniques"
+          placeholder="Symbols, positions, techniques"
           placeholderTextColor={colors.muted}
           style={styles.input}
           accessibilityLabel="Search the study library"
+          autoCorrect={false}
         />
       </View>
       <FlatList
@@ -29,18 +30,16 @@ export function ExploreScreen({ navigation }) {
         contentContainerStyle={styles.list}
         ListEmptyComponent={
           <Text style={styles.empty}>
-            {query.trim() ? 'Nothing matches that search.' : 'Type to search the study library.'}
+            {query.trim() ? 'Nothing matches that search.' : 'Search the study library.'}
           </Text>
         }
         renderItem={({ item }) => (
-          <Pressable
-            accessibilityRole="button"
-            onPress={() => navigation.navigate('HomeTab', { screen: item.screen, params: item.params })}
-            style={styles.row}
-          >
-            <Text style={styles.rowTitle}>{item.title}</Text>
-            <Text style={styles.rowDetail}>{item.detail}</Text>
-          </Pressable>
+          <NavRow
+            icon="search-outline"
+            title={item.title}
+            detail={item.detail}
+            onPress={() => navigation.navigate(item.screen, item.params)}
+          />
         )}
       />
     </Screen>
@@ -48,28 +47,17 @@ export function ExploreScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  heading: { paddingHorizontal: space.md },
-  title: { fontSize: 28, fontWeight: '700', color: colors.text, marginBottom: space.sm },
+  searchWrap: { paddingHorizontal: space.md, marginBottom: space.sm },
   input: {
     backgroundColor: colors.surface,
     borderRadius: radius.md,
     borderWidth: 1,
     borderColor: colors.line,
     paddingHorizontal: space.md,
-    paddingVertical: 12,
+    paddingVertical: 14,
     color: colors.text,
-    marginBottom: space.sm,
+    fontSize: 16,
   },
-  list: { padding: space.md, paddingBottom: space.xl },
-  row: {
-    backgroundColor: colors.surface,
-    borderRadius: radius.md,
-    padding: space.md,
-    marginBottom: space.sm,
-    borderWidth: 1,
-    borderColor: colors.line,
-  },
-  rowTitle: { color: colors.text, fontWeight: '700', fontSize: 16 },
-  rowDetail: { color: colors.muted, marginTop: 4 },
-  empty: { color: colors.muted, textAlign: 'center', marginTop: space.lg },
+  list: { paddingBottom: space.lg },
+  empty: { color: colors.muted, textAlign: 'center', marginTop: space.lg, marginHorizontal: space.lg },
 });

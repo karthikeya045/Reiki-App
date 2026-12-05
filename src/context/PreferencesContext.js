@@ -1,28 +1,80 @@
-import React, { createContext, useContext, useMemo, useState } from 'react';
+import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+const STORAGE_KEY = 'reiki.preferences.v1';
+const MIN_SIZE = 15;
+const MAX_SIZE = 22;
+
+const defaults = {
+  fontSize: 16,
+  bellEnabled: true,
+  defaultMinutes: 3,
+  defaultPositions: 8,
+};
 
 const PreferencesContext = createContext(null);
 
-const MIN_SIZE = 14;
-const MAX_SIZE = 24;
-
 export function PreferencesProvider({ children }) {
-  const [fontSize, setFontSize] = useState(16);
+  const [preferences, setPreferences] = useState(defaults);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    AsyncStorage.getItem(STORAGE_KEY)
+      .then((raw) => {
+        if (!active || !raw) return;
+        const saved = JSON.parse(raw);
+        setPreferences({ ...defaults, ...saved });
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (active) setReady(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!ready) return;
+    AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(preferences)).catch(() => {});
+  }, [preferences, ready]);
 
   const value = useMemo(() => ({
-    fontSize,
-    increaseFont() {
-      setFontSize((size) => Math.min(MAX_SIZE, size + 1));
+    ...preferences,
+    ready,
+    setFontSize(fontSize) {
+      setPreferences((current) => ({
+        ...current,
+        fontSize: clamp(fontSize, MIN_SIZE, MAX_SIZE),
+      }));
     },
-    decreaseFont() {
-      setFontSize((size) => Math.max(MIN_SIZE, size - 1));
+    setBellEnabled(bellEnabled) {
+      setPreferences((current) => ({ ...current, bellEnabled }));
     },
-  }), [fontSize]);
+    setDefaultMinutes(defaultMinutes) {
+      setPreferences((current) => ({
+        ...current,
+        defaultMinutes: clamp(defaultMinutes, 1, 15),
+      }));
+    },
+    setDefaultPositions(defaultPositions) {
+      setPreferences((current) => ({
+        ...current,
+        defaultPositions: clamp(defaultPositions, 1, 24),
+      }));
+    },
+  }), [preferences, ready]);
 
   return (
     <PreferencesContext.Provider value={value}>
       {children}
     </PreferencesContext.Provider>
   );
+}
+
+function clamp(value, min, max) {
+  return Math.min(max, Math.max(min, value));
 }
 
 export function usePreferences() {
