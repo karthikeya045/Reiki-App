@@ -1,7 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
 import Svg, { Circle, Ellipse, Path, Text as SvgText } from 'react-native-svg';
-import { radius, space } from '../theme';
+import { panel, space } from '../theme';
 import { useColors, useStyles } from '../theme/useColors';
 
 const frontMarks = [
@@ -102,10 +102,7 @@ export function PositionDiagram({ side, activeNumber }) {
 
 const makeStyles = (colors) => ({
   frame: {
-    backgroundColor: colors.surface,
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: colors.line,
+    ...panel(colors),
     paddingVertical: space.sm,
     marginBottom: space.sm,
   },

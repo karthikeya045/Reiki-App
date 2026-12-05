@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Text, TextInput, View } from 'react-native';
-import { radius, space } from '../theme';
+import { font, panel, radius, space } from '../theme';
 import { useColors, useStyles } from '../theme/useColors';
 import { handbook, techniques, treatments } from '../data/content';
 import { usePreferences } from '../context/PreferencesContext';
@@ -72,22 +72,21 @@ const makeStyles = (colors) => ({
     backgroundColor: colors.surface,
     borderWidth: 1,
     borderColor: colors.line,
-    borderRadius: radius.md,
+    borderRadius: radius.lg,
     paddingHorizontal: space.md,
-    paddingVertical: 12,
+    paddingVertical: 14,
     color: colors.text,
+    fontFamily: font.text,
+    fontSize: 16,
   },
   list: { padding: space.md, paddingBottom: 96 },
   focused: { borderColor: colors.primary },
   card: {
+    ...panel(colors),
     flexDirection: 'row',
     alignItems: 'flex-start',
-    backgroundColor: colors.surface,
-    borderRadius: radius.md,
     padding: space.md,
     marginBottom: space.sm,
-    borderWidth: 1,
-    borderColor: colors.line,
     gap: space.sm,
   },
   index: {

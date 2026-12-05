@@ -1,5 +1,5 @@
 import { Text, View } from 'react-native';
-import { radius, space } from '../theme';
+import { font, panel, space } from '../theme';
 import { useStyles } from '../theme/useColors';
 import { prayerSections } from '../data/content';
 import { usePreferences } from '../context/PreferencesContext';
@@ -34,15 +34,12 @@ export function PrayerScreen({ navigation }) {
 
 const makeStyles = (colors) => ({
   content: { padding: space.md, paddingBottom: 96 },
-  intro: { color: colors.muted, lineHeight: 22, marginBottom: space.md },
+  intro: { color: colors.muted, lineHeight: 23, marginBottom: space.md, fontFamily: font.text },
   card: {
-    backgroundColor: colors.surface,
-    borderRadius: radius.md,
-    borderWidth: 1,
-    borderColor: colors.line,
-    padding: space.md,
-    marginBottom: space.sm,
+    ...panel(colors),
+    padding: space.lg,
+    marginBottom: space.md,
   },
-  heading: { color: colors.primary, fontWeight: '700', marginBottom: space.sm, textAlign: 'center' },
-  line: { color: colors.text, marginBottom: space.sm },
+  heading: { color: colors.primary, fontWeight: '700', marginBottom: space.sm, textAlign: 'center', fontFamily: font.display },
+  line: { color: colors.text, marginBottom: space.sm, fontFamily: font.text },
 });

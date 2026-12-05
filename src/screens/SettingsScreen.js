@@ -1,6 +1,6 @@
 import React from 'react';
 import { Pressable, Switch, Text, View } from 'react-native';
-import { radius, space } from '../theme';
+import { font, panel, radius, space } from '../theme';
 import { useColors, useStyles } from '../theme/useColors';
 import { useAuth } from '../context/AuthContext';
 import { usePreferences } from '../context/PreferencesContext';
@@ -157,13 +157,10 @@ function Stepper({ label, value, onDecrease, onIncrease }) {
 }
 
 const makeStyles = (colors) => ({
-  list: { paddingBottom: space.xl },
+  list: { paddingBottom: 120 },
   card: {
+    ...panel(colors),
     marginHorizontal: space.md,
-    backgroundColor: colors.surface,
-    borderRadius: radius.md,
-    borderWidth: 1,
-    borderColor: colors.line,
     padding: space.md,
     gap: space.md,
   },

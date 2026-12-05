@@ -1,6 +1,6 @@
 import React from 'react';
 import { Text, View } from 'react-native';
-import { radius, space } from '../theme';
+import { font, panel, space } from '../theme';
 import { useStyles } from '../theme/useColors';
 import { tokens } from '../data/content';
 import { useI18n } from '../i18n';
@@ -34,14 +34,11 @@ const makeStyles = (colors) => ({
   intro: { color: colors.muted, marginBottom: space.sm, lineHeight: 20 },
   list: { padding: space.md, paddingBottom: space.xl },
   card: {
-    backgroundColor: colors.surface,
-    borderRadius: radius.md,
+    ...panel(colors),
     padding: space.md,
     marginBottom: space.sm,
-    borderWidth: 1,
-    borderColor: colors.line,
   },
   highlighted: { borderColor: colors.primary },
-  title: { color: colors.text, fontWeight: '700', fontSize: 18 },
+  title: { color: colors.text, fontWeight: '700', fontSize: 18, fontFamily: font.display },
   body: { color: colors.muted, marginTop: space.xs, lineHeight: 22 },
 });

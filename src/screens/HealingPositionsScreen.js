@@ -1,6 +1,6 @@
 import React from 'react';
 import { Text, View } from 'react-native';
-import { radius, space } from '../theme';
+import { font, panel, space } from '../theme';
 import { useStyles } from '../theme/useColors';
 import { healingPositions } from '../data/content';
 import { usePreferences } from '../context/PreferencesContext';
@@ -60,13 +60,10 @@ const makeStyles = (colors) => ({
   caption: { color: colors.muted, marginBottom: space.sm, fontSize: 13 },
   list: { padding: space.md, paddingBottom: space.xl },
   row: {
+    ...panel(colors),
     flexDirection: 'row',
-    backgroundColor: colors.surface,
-    borderRadius: radius.md,
     padding: space.md,
     marginBottom: space.sm,
-    borderWidth: 1,
-    borderColor: colors.line,
   },
   highlighted: { borderColor: colors.primary },
   index: { width: 28, color: colors.primary, fontWeight: '700', fontSize: 16 },

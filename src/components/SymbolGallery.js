@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Image, Pressable, ScrollView, Text, View } from 'react-native';
-import { radius, space, type } from '../theme';
+import { font, panel, radius, space, type } from '../theme';
 import { useStyles } from '../theme/useColors';
 import { useI18n } from '../i18n';
 import { PageScroll } from './Screen';
@@ -126,17 +126,14 @@ const makeStyles = (colors) => ({
     marginBottom: space.md,
   },
   frame: {
+    ...panel(colors),
     alignSelf: 'stretch',
-    backgroundColor: colors.surface,
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: colors.line,
     padding: space.md,
   },
   error: { color: colors.danger, marginTop: space.sm },
   count: { color: colors.accent, marginTop: space.md, fontSize: type.label, fontWeight: '700' },
   copy: { padding: space.md, paddingBottom: space.xl },
-  name: { marginTop: space.xs, fontSize: 24, fontWeight: '700', color: colors.text },
+  name: { marginTop: space.xs, fontSize: 28, fontWeight: '700', color: colors.text, fontFamily: font.display },
   body: { marginTop: space.sm, color: colors.text, lineHeight: 22 },
   point: { marginTop: space.sm, color: colors.muted, lineHeight: 22 },
   thumbs: { paddingTop: space.lg, gap: space.sm },

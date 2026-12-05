@@ -3,6 +3,7 @@ import { NavigationContainer, DefaultTheme } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
+import { cardShadow, font } from '../theme';
 import { useColors } from '../theme/useColors';
 import { useI18n } from '../i18n';
 import { useAuth } from '../context/AuthContext';
@@ -40,18 +41,28 @@ function MainTabs() {
         tabBarLabel: t(`tab.${route.name}`),
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.muted,
+        tabBarLabelStyle: {
+          fontSize: 11,
+          fontWeight: '700',
+          letterSpacing: 0.2,
+          fontFamily: font.text,
+        },
         tabBarStyle: {
           backgroundColor: colors.surface,
-          borderTopColor: colors.line,
+          borderTopWidth: 0,
+          height: 68,
+          paddingTop: 6,
+          paddingBottom: 8,
+          ...cardShadow(colors),
         },
-        tabBarIcon: ({ color, size }) => {
+        tabBarIcon: ({ color, focused }) => {
           const icons = {
-            Home: 'home-outline',
-            Friends: 'people-outline',
-            Timer: 'timer-outline',
-            Settings: 'settings-outline',
+            Home: focused ? 'home' : 'home-outline',
+            Friends: focused ? 'people' : 'people-outline',
+            Timer: focused ? 'timer' : 'timer-outline',
+            Settings: focused ? 'settings' : 'settings-outline',
           };
-          return <Ionicons name={icons[route.name]} color={color} size={size} />;
+          return <Ionicons name={icons[route.name]} color={color} size={focused ? 24 : 22} />;
         },
       })}
     >

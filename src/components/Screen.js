@@ -2,7 +2,7 @@ import React from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import { radius, space, type } from '../theme';
+import { font, panel, space, type } from '../theme';
 import { useColors, useStyles } from '../theme/useColors';
 import { useI18n } from '../i18n';
 
@@ -68,23 +68,33 @@ export function PageScroll({ children, contentContainerStyle, horizontal = false
   );
 }
 
-export function SectionLabel({ children }) {
+export function SectionLabel({ children, color, inset = false }) {
   const styles = useScreenStyles();
-  return <Text style={styles.section}>{children}</Text>;
+  return (
+    <View style={[styles.sectionRow, inset && styles.sectionInset]}>
+      <View style={[styles.sectionMark, color ? { backgroundColor: color } : null]} />
+      <Text style={[styles.section, color ? { color } : null]}>{children}</Text>
+    </View>
+  );
 }
 
-export function NavRow({ icon, title, detail, onPress }) {
+export function NavRow({ icon, title, detail, onPress, tone }) {
   const styles = useScreenStyles();
   const colors = useColors();
+  const ink = tone?.ink || colors.primary;
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={title}
       onPress={onPress}
-      style={({ pressed }) => [styles.row, pressed && styles.pressed]}
+      style={({ pressed }) => [
+        styles.row,
+        tone && styles.rowInBand,
+        pressed && { backgroundColor: tone?.soft || colors.primarySoft },
+      ]}
     >
-      <View style={styles.iconWrap}>
-        <Ionicons name={icon} size={18} color={colors.primary} />
+      <View style={[styles.iconWrap, { backgroundColor: tone?.soft || colors.primarySoft }]}>
+        <Ionicons name={icon} size={18} color={ink} />
       </View>
       <View style={styles.rowCopy}>
         <Text style={styles.rowTitle}>{title}</Text>
@@ -110,24 +120,28 @@ const makeStyles = (colors) => ({
     minHeight: 0,
   },
   tabTitle: {
-    paddingHorizontal: space.md,
-    paddingBottom: space.sm,
+    paddingHorizontal: space.lg,
+    paddingTop: space.sm,
+    paddingBottom: space.md,
   },
   kicker: {
     color: colors.accent,
     fontSize: type.label,
     fontWeight: '700',
-    letterSpacing: 0.6,
+    letterSpacing: 1.4,
     textTransform: 'uppercase',
+    fontFamily: font.text,
   },
   display: {
-    marginTop: 2,
+    marginTop: 4,
     color: colors.text,
     fontSize: type.display,
     fontWeight: '700',
+    letterSpacing: -0.4,
+    fontFamily: font.display,
   },
   header: {
-    minHeight: 52,
+    minHeight: 56,
     flexDirection: 'row',
     alignItems: 'center',
     paddingRight: space.md,
@@ -135,47 +149,70 @@ const makeStyles = (colors) => ({
   back: {
     width: 44,
     height: 44,
+    marginLeft: space.xs,
+    borderRadius: 22,
+    backgroundColor: colors.surface,
     alignItems: 'center',
     justifyContent: 'center',
   },
   headerTitle: {
     flex: 1,
+    marginLeft: space.sm,
     color: colors.text,
     fontSize: type.title,
     fontWeight: '700',
+    fontFamily: font.display,
+  },
+  sectionRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.sm,
+    marginTop: space.lg,
+    marginBottom: space.sm,
+    marginHorizontal: space.lg,
+  },
+  sectionInset: {
+    marginTop: 0,
+    marginBottom: space.xs,
+    marginHorizontal: 0,
+  },
+  sectionMark: {
+    width: 16,
+    height: 3,
+    borderRadius: 2,
+    backgroundColor: colors.accent,
   },
   section: {
-    marginTop: space.md,
-    marginBottom: space.sm,
-    marginHorizontal: space.md,
     color: colors.muted,
     fontSize: type.label,
     fontWeight: '700',
-    letterSpacing: 0.5,
+    letterSpacing: 1.1,
     textTransform: 'uppercase',
+    fontFamily: font.text,
   },
   row: {
+    ...panel(colors),
     marginHorizontal: space.md,
     marginBottom: space.sm,
-    padding: space.sm,
-    borderRadius: radius.md,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.line,
+    paddingVertical: space.sm,
+    paddingHorizontal: space.md,
     flexDirection: 'row',
     alignItems: 'center',
     gap: space.sm,
   },
-  pressed: { backgroundColor: colors.primarySoft },
+  rowInBand: {
+    marginHorizontal: 0,
+    marginBottom: 0,
+  },
   iconWrap: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
+    width: 42,
+    height: 42,
+    borderRadius: 21,
     backgroundColor: colors.primarySoft,
     alignItems: 'center',
     justifyContent: 'center',
   },
   rowCopy: { flex: 1 },
-  rowTitle: { color: colors.text, fontSize: 16, fontWeight: '700' },
-  rowDetail: { color: colors.muted, marginTop: 2, lineHeight: 18 },
+  rowTitle: { color: colors.text, fontSize: 16, fontWeight: '700', fontFamily: font.text },
+  rowDetail: { color: colors.muted, marginTop: 2, lineHeight: 18, fontFamily: font.text },
 });

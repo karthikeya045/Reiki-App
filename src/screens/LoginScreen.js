@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Pressable, Text, TextInput, View } from 'react-native';
-import { radius, space } from '../theme';
+import { font, panel, radius, space } from '../theme';
 import { useColors, useStyles } from '../theme/useColors';
 import { useAuth } from '../context/AuthContext';
 import { useI18n } from '../i18n';
@@ -24,6 +24,9 @@ export function LoginScreen() {
   return (
     <Screen>
       <PageScroll contentContainerStyle={styles.scroll}>
+      <View style={styles.mark}>
+        <Text style={styles.markText}>R</Text>
+      </View>
       <Text style={styles.kicker}>{t('login.kicker')}</Text>
       <Text style={styles.title}>{t('login.title')}</Text>
       <Text style={styles.lead}>{t('login.lead')}</Text>
@@ -79,20 +82,28 @@ const makeStyles = (colors) => ({
     paddingHorizontal: space.lg,
     paddingBottom: space.xl,
   },
+  mark: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    backgroundColor: colors.primary,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: space.md,
+  },
+  markText: { color: colors.onPrimary, fontSize: 30, fontWeight: '700', fontFamily: font.display },
   kicker: {
     color: colors.accent,
     fontWeight: '700',
-    letterSpacing: 1,
+    letterSpacing: 1.6,
     textTransform: 'uppercase',
+    fontFamily: font.text,
   },
-  title: { marginTop: space.xs, fontSize: 36, fontWeight: '700', color: colors.text },
-  lead: { marginTop: space.sm, color: colors.muted, lineHeight: 22 },
+  title: { marginTop: space.xs, fontSize: 40, fontWeight: '700', color: colors.text, fontFamily: font.display },
+  lead: { marginTop: space.sm, color: colors.muted, lineHeight: 23, fontFamily: font.text },
   card: {
+    ...panel(colors),
     marginTop: space.lg,
-    backgroundColor: colors.surface,
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: colors.line,
     padding: space.md,
   },
   input: {

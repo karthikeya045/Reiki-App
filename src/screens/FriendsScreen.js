@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Pressable, Share, Text, TextInput, View } from 'react-native';
-import { radius, space } from '../theme';
+import { font, panel, radius, space } from '../theme';
 import { useColors, useStyles } from '../theme/useColors';
 import { useFriends } from '../context/FriendsContext';
 import { useI18n } from '../i18n';
@@ -132,18 +132,19 @@ async function shareInvite(note) {
 const makeStyles = (colors) => ({
   page: { paddingBottom: 120 },
   countCard: {
+    ...panel(colors),
     marginHorizontal: space.md,
     marginBottom: space.sm,
     paddingVertical: space.lg,
-    borderRadius: radius.lg,
     backgroundColor: colors.primarySoft,
     alignItems: 'center',
   },
   count: {
     color: colors.primary,
-    fontSize: 48,
+    fontSize: 52,
     fontWeight: '700',
-    lineHeight: 64,
+    lineHeight: 68,
+    fontFamily: font.display,
   },
   countLabel: {
     marginTop: 4,
@@ -152,11 +153,8 @@ const makeStyles = (colors) => ({
     fontWeight: '700',
   },
   card: {
+    ...panel(colors),
     marginHorizontal: space.md,
-    backgroundColor: colors.surface,
-    borderRadius: radius.md,
-    borderWidth: 1,
-    borderColor: colors.line,
     padding: space.md,
     gap: space.sm,
   },
@@ -187,13 +185,10 @@ const makeStyles = (colors) => ({
     lineHeight: 20,
   },
   friend: {
+    ...panel(colors),
     marginHorizontal: space.md,
     marginBottom: space.sm,
     padding: space.sm,
-    borderRadius: radius.md,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.line,
     flexDirection: 'row',
     alignItems: 'center',
     gap: space.sm,

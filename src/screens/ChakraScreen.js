@@ -1,6 +1,6 @@
 import React from 'react';
 import { Text, View } from 'react-native';
-import { radius, space } from '../theme';
+import { font, panel, space } from '../theme';
 import { useStyles } from '../theme/useColors';
 import { chakras } from '../data/content';
 import { useI18n } from '../i18n';
@@ -40,18 +40,15 @@ const makeStyles = (colors) => ({
   intro: { color: colors.muted, marginBottom: space.sm, lineHeight: 20 },
   list: { padding: space.md, paddingBottom: space.xl },
   card: {
+    ...panel(colors),
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: colors.surface,
-    borderRadius: radius.md,
     padding: space.md,
     marginBottom: space.sm,
-    borderWidth: 1,
-    borderColor: colors.line,
   },
   highlighted: { borderColor: colors.primary },
   copy: { flex: 1, marginLeft: space.md },
-  name: { color: colors.text, fontWeight: '700', fontSize: 18 },
+  name: { color: colors.text, fontWeight: '700', fontSize: 18, fontFamily: font.display },
   meta: { color: colors.primary, marginTop: 2, fontWeight: '700' },
   place: { color: colors.accent, marginTop: 2 },
   note: { color: colors.muted, marginTop: space.xs, lineHeight: 20 },
