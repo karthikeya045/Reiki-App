@@ -1,9 +1,54 @@
+export const handbook = [
+  {
+    id: 'name',
+    title: 'What the name points to',
+    description:
+      'In this manual, Rei is the universal or sacred side of the practice and Ki is the life energy said to move through a person. A session is time spent with the hands on or just above the body, as a study of that attention. It is not a medical treatment.',
+  },
+  {
+    id: 'line',
+    title: 'The line of teachers',
+    description:
+      'The manual traces the practice from Mikao Usui to Chujiro Hayashi and then to Hawayo Takata. These notes follow that Usui study book: the five precepts, a full-body hand sequence, and the symbol stroke order already drawn in Level 1.',
+  },
+  {
+    id: 'precepts',
+    title: 'The five precepts',
+    description:
+      'The book prints five daily lines in Telugu: gratitude, not being carried off by anger, a glad mind, honest work, and kindness toward living things. Say them once at the start of practice. The Telugu wording in this app is the wording kept from class.',
+  },
+  {
+    id: 'session',
+    title: 'How a sitting is given',
+    description:
+      'The hands rest on the body, or a little above it if touch is not wanted. Class timing is about three to five minutes in each place, long enough for a full pass rather than a rush. Keep a clock. Stop if the person asks.',
+  },
+  {
+    id: 'twenty-one',
+    title: 'Twenty-one days',
+    description:
+      'After the first class the manual asks for twenty-one days of self-practice, once a day, so the sequence becomes familiar. Use the same hour if you can. The aim is the habit, not a perfect performance.',
+  },
+  {
+    id: 'byosen-note',
+    title: 'Where the hands stay',
+    description:
+      'Move the hands slowly a little off the body and notice where your attention lingers. Stay longer there. That cue belongs to you. It is not a diagnosis and it does not name an illness.',
+  },
+  {
+    id: 'distance-note',
+    title: 'A sitting at a distance',
+    description:
+      'The manual includes a distant form. Agree a time, use a name or a photograph you have permission to use, and give the same length of attention as a sitting in the room. Ask the person first.',
+  },
+];
+
 export const techniques = [
   {
     id: 'gassho',
     title: 'Gassho',
     description:
-      'Sit with the palms together at the chest for a few quiet minutes before a session. It marks the start of practice and gives you a moment to notice the breath.',
+      'Palms together at the chest for a few quiet minutes. In this manual it opens a sitting, before the precepts and before the hands move.',
   },
   {
     id: 'kenyoku',
@@ -15,7 +60,7 @@ export const techniques = [
     id: 'byosen',
     title: 'Byosen',
     description:
-      'Move the hands slowly a little above the body and notice where your attention stays. Stay longer on that area. Sensation is a personal cue, not a diagnosis.',
+      'Move the hands slowly a little above the body and notice where your attention stays. The manual says to remain longer at that place. The sensation is a personal cue, not a diagnosis.',
   },
   {
     id: 'joshin',
@@ -33,7 +78,7 @@ export const techniques = [
     id: 'self-sequence',
     title: 'Self-treatment sequence',
     description:
-      'Work through the head, throat, chest, belly, back, knees, and feet. Hold each place for a few minutes. Consistency matters more than a perfect order.',
+      'Work through the head, throat, chest, belly, and as much of the back as you can reach. Hold each place for three to five minutes. The manual asks for this once a day across twenty-one days.',
   },
 ];
 
@@ -42,7 +87,7 @@ export const treatments = [
     id: 'self',
     title: 'Self treatment',
     description:
-      'A full session on yourself, usually 30 to 60 minutes, covering the whole body rather than only a sore spot. Many practitioners do this daily.',
+      'A full pass over your own body, not only one sore spot. Plan about three to five minutes in each place. Many students do this daily for the twenty-one days after class.',
   },
   {
     id: 'chair',
@@ -54,13 +99,13 @@ export const treatments = [
     id: 'table',
     title: 'Table session',
     description:
-      'A standard in-person session on a table, front then back, with each hand position held for several minutes. Keep a clock nearby so you are not watching the person.',
+      'The receiver lies down. Front of the body first, then the back. Hold each place for three to five minutes and keep a clock so you are not watching their face. Agree on touch before you begin.',
   },
   {
     id: 'distant',
     title: 'Distant session',
     description:
-      'Set a time, use a name or photo as the focus, and give the same length of attention you would in person. Ask the person first. Distance practice is a form of prayerful attention, not remote medicine.',
+      'Set a time, use a name or a photograph as the focus, and give the same length of attention you would in the room. Ask first. Distance practice in this manual is a form of attention, not remote medicine.',
   },
 ];
 
@@ -95,10 +140,10 @@ export const chakras = [
   { id: 'root', name: 'Root', color: '#c4564a', place: 'Base of the spine', note: 'Study theme: steadiness and the feeling of being in the body.' },
   { id: 'sacral', name: 'Sacral', color: '#e08a3c', place: 'Lower abdomen', note: 'Study theme: emotion, creativity, and ease of movement.' },
   { id: 'solar', name: 'Solar plexus', color: '#d4a017', place: 'Upper abdomen', note: 'Study theme: confidence and personal direction.' },
-  { id: 'heart', name: 'Heart', color: '#3d9a6a', place: 'Centre of the chest', note: 'Study theme: care for yourself and for other people.' },
-  { id: 'throat', name: 'Throat', color: '#3d8ec9', place: 'Throat', note: 'Study theme: speaking plainly and listening.' },
+  { id: 'heart', name: 'Heart', color: '#3d9a6a', place: 'Centre of the chest', note: 'Hands rest over the chest. A place on the session map, not a medical chart.' },
+  { id: 'throat', name: 'Throat', color: '#3d8ec9', place: 'Throat', note: 'Hands rest beside the neck, without pressure.' },
   { id: 'brow', name: 'Brow', color: '#4c3f91', place: 'Forehead', note: 'Study theme: attention and imagination. Not a claim of psychic ability.' },
-  { id: 'crown', name: 'Crown', color: '#8e7cc3', place: 'Top of the head', note: 'Study theme: quiet and a sense of connection.' },
+  { id: 'crown', name: 'Crown', color: '#8e7cc3', place: 'Top of the head', note: 'Hands lightly over the top of the head. The manual uses this centre as part of the session map.' },
 ];
 
 export const tokens = [
@@ -175,6 +220,13 @@ export const prayerSections = [
 
 export const librarySections = [
   {
+    title: 'Manual',
+    items: [
+      { title: 'Study notes', detail: 'Name, lineage, precepts, and a sitting', icon: 'book-outline', screen: 'ContentList', params: { kind: 'handbook' } },
+      { title: 'Precepts', detail: 'Telugu lines from class, with English', icon: 'reader-outline', screen: 'Prayer' },
+    ],
+  },
+  {
     title: 'Symbols',
     items: [
       { title: 'Reiki Level 1', detail: 'Cho Ku Rei, Sei He Ki, Hon Sha Ze Sho Nen', icon: 'leaf-outline', screen: 'SymbolLevel', params: { levelId: 'reiki-1' } },
@@ -195,7 +247,6 @@ export const librarySections = [
   {
     title: 'Reference',
     items: [
-      { title: 'Precepts', detail: 'Telugu and English', icon: 'book-outline', screen: 'Prayer' },
       { title: 'Chakras', detail: 'Seven study centres', icon: 'ellipse-outline', screen: 'Chakras' },
       { title: 'Session focus', detail: 'Name, photo, object, or stone', icon: 'image-outline', screen: 'Tokens' },
     ],

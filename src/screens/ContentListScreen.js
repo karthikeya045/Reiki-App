@@ -1,17 +1,18 @@
 import React, { useMemo, useState } from 'react';
 import { StyleSheet, Text, TextInput, View } from 'react-native';
 import { colors, radius, space } from '../theme';
-import { techniques, treatments } from '../data/content';
+import { handbook, techniques, treatments } from '../data/content';
 import { usePreferences } from '../context/PreferencesContext';
 import { PageScroll, Screen, ScreenHeader } from '../components/Screen';
 
 const libraries = {
+  handbook: { title: 'Study notes', items: handbook },
   techniques: { title: 'Techniques', items: techniques },
   treatments: { title: 'Treatments', items: treatments },
 };
 
 export function ContentListScreen({ navigation, route }) {
-  const kind = route.params?.kind === 'treatments' ? 'treatments' : 'techniques';
+  const kind = libraries[route.params?.kind] ? route.params.kind : 'techniques';
   const library = libraries[kind];
   const focusId = route.params?.focusId;
   const [query, setQuery] = useState('');
@@ -39,10 +40,13 @@ export function ContentListScreen({ navigation, route }) {
         accessibilityLabel={`Search ${library.title}`}
       />
       <PageScroll contentContainerStyle={styles.list}>
-        {visible.map((item) => (
+        {visible.map((item, index) => (
           <View key={item.id} style={[styles.card, item.id === focusId && styles.focused]}>
-            <Text style={[styles.cardTitle, { fontSize: fontSize + 2 }]}>{item.title}</Text>
-            <Text style={[styles.cardBody, { fontSize, lineHeight: fontSize + 8 }]}>{item.description}</Text>
+            <Text style={styles.index}>{String(index + 1).padStart(2, '0')}</Text>
+            <View style={styles.copy}>
+              <Text style={[styles.cardTitle, { fontSize: fontSize + 2 }]}>{item.title}</Text>
+              <Text style={[styles.cardBody, { fontSize, lineHeight: fontSize + 8 }]}>{item.description}</Text>
+            </View>
           </View>
         ))}
         {visible.length === 0 ? <Text style={styles.empty}>No matches.</Text> : null}
@@ -66,13 +70,23 @@ const styles = StyleSheet.create({
   list: { padding: space.md, paddingBottom: 96 },
   focused: { borderColor: colors.primary },
   card: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
     backgroundColor: colors.surface,
     borderRadius: radius.md,
     padding: space.md,
     marginBottom: space.sm,
     borderWidth: 1,
     borderColor: colors.line,
+    gap: space.sm,
   },
+  index: {
+    width: 28,
+    color: colors.primary,
+    fontWeight: '700',
+    marginTop: 2,
+  },
+  copy: { flex: 1 },
   cardTitle: { color: colors.text, fontWeight: '700', marginBottom: space.xs },
   cardBody: { color: colors.muted },
   empty: { textAlign: 'center', color: colors.muted, marginTop: space.lg },

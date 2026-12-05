@@ -14,21 +14,26 @@ export function HealingPositionsScreen({ navigation, route }) {
       <ScreenHeader title="24 positions" onBack={() => navigation.goBack()} />
       <PageScroll contentContainerStyle={styles.list}>
         <Text style={styles.intro}>
-          A study sequence of twelve front positions and twelve back positions. Hold each for a few minutes. This is a practice map, not a medical treatment plan.
+          Twelve places on the front, then twelve on the back. In class each place is held for about three to five minutes. This is a practice map, not a medical treatment plan.
         </Text>
-        {healingPositions.map((item, index) => {
-          const highlighted = item.id === focusId;
-          return (
-            <View key={item.id} style={[styles.row, highlighted && styles.highlighted]}>
-              <Text style={styles.index}>{index + 1}</Text>
-              <View style={styles.copy}>
-                <Text style={[styles.area, { fontSize }]}>{item.area}</Text>
-                <Text style={styles.side}>{item.side}</Text>
-                <Text style={[styles.note, { fontSize: Math.max(14, fontSize - 1) }]}>{item.note}</Text>
-              </View>
-            </View>
-          );
-        })}
+        {['Front', 'Back'].map((side) => (
+          <View key={side}>
+            <Text style={styles.group}>{side}</Text>
+            {healingPositions.map((item, index) => {
+              if (item.side !== side) return null;
+              const highlighted = item.id === focusId;
+              return (
+                <View key={item.id} style={[styles.row, highlighted && styles.highlighted]}>
+                  <Text style={styles.index}>{index + 1}</Text>
+                  <View style={styles.copy}>
+                    <Text style={[styles.area, { fontSize }]}>{item.area}</Text>
+                    <Text style={[styles.note, { fontSize: Math.max(14, fontSize - 1) }]}>{item.note}</Text>
+                  </View>
+                </View>
+              );
+            })}
+          </View>
+        ))}
       </PageScroll>
     </Screen>
   );
@@ -36,6 +41,15 @@ export function HealingPositionsScreen({ navigation, route }) {
 
 const styles = StyleSheet.create({
   intro: { color: colors.muted, marginBottom: space.sm, lineHeight: 20 },
+  group: {
+    marginTop: space.md,
+    marginBottom: space.sm,
+    color: colors.muted,
+    fontSize: 13,
+    fontWeight: '700',
+    letterSpacing: 0.5,
+    textTransform: 'uppercase',
+  },
   list: { padding: space.md, paddingBottom: space.xl },
   row: {
     flexDirection: 'row',

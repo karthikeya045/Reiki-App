@@ -2,7 +2,7 @@ export const symbolLevels = [
   {
     id: 'reiki-1',
     title: 'Reiki Level 1',
-    summary: 'Power, harmony, and distance. Some schools teach these three at the next degree.',
+    summary: 'Power, harmony, and distance, with the stroke order drawn on each picture. Some schools teach these three at the next degree.',
     symbols: [
       {
         id: 'cho-ku-rei',

@@ -1,4 +1,4 @@
-import { chakras, healingPositions, techniques, tokens, treatments } from './content';
+import { chakras, handbook, healingPositions, techniques, tokens, treatments } from './content';
 import { symbolLevels } from './symbols';
 
 export function buildSearchIndex() {
@@ -14,6 +14,17 @@ export function buildSearchIndex() {
         screen: 'SymbolLevel',
         params: { levelId: level.id, symbolId: symbol.id },
       });
+    });
+  });
+
+  handbook.forEach((item) => {
+    items.push({
+      id: `handbook-${item.id}`,
+      title: item.title,
+      detail: 'Study notes',
+      haystack: `${item.title} ${item.description}`,
+      screen: 'ContentList',
+      params: { kind: 'handbook', focusId: item.id },
     });
   });
 

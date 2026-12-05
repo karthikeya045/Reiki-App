@@ -12,7 +12,7 @@ export function ChakraScreen({ navigation, route }) {
       <ScreenHeader title="Chakras" onBack={() => navigation.goBack()} />
       <PageScroll contentContainerStyle={styles.list}>
         <Text style={styles.intro}>
-          Seven centres used as a study map during a session. Colours and themes vary by school.
+          Seven centres from the class manual, used as resting places for the hands. Colours vary by school. They are a study map, not a medical chart.
         </Text>
         {chakras.map((item) => (
           <View key={item.id} style={[styles.card, item.id === focusId && styles.highlighted]}>
