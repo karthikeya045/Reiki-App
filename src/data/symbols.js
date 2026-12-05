@@ -22,7 +22,7 @@ export const symbolLevels = [
         image: require('../../assets/symbols/sei-he-ki.png'),
         summary: 'The harmony symbol, used for mental and emotional balance. A common translation is “God and humanity become one.”',
         points: [
-          'The form has a short zigzag, an arch, a small spiral, and two long curves.',
+          'Stroke 1 starts down-left on the zigzag. Stroke 2 runs right across the top. Strokes 3 and 4 curl the small spiral on the right, and the two long curves finish the mark.',
           'Used when the session is about mood, habits, or ease between people.',
           'It sits alongside ordinary care. It does not replace counselling or medicine.',
         ],
@@ -33,8 +33,8 @@ export const symbolLevels = [
         image: require('../../assets/symbols/hon-sha-ze-sho-nen.png'),
         summary: 'The distance symbol. A common translation is “No past, no present, no future.”',
         points: [
-          'The picture is the finished mark: a vertical stack of calligraphic strokes.',
-          'Stroke order differs by school. Learn the order your teacher gave you.',
+          'The picture numbers 22 strokes and shows the direction of each one, from 1 at the top through 22 on the outer right curve.',
+          'Stroke order differs by school. This picture is one common order.',
           'Use it with a name or photograph when the person is not in the room. Ask them first.',
           'Keep the session to a set time, the same as a sitting in person.',
         ],

@@ -54,7 +54,7 @@ export function SymbolGallery({ level, initialSymbolId }) {
               onPress={() => choose(index)}
               style={[styles.thumbButton, active && styles.thumbActive]}
             >
-              <Image source={item.image} style={styles.thumb} resizeMode="cover" />
+              <Image source={item.image} style={styles.thumb} resizeMode="contain" />
               <Text style={styles.thumbLabel} numberOfLines={1}>{item.name}</Text>
             </Pressable>
           );
@@ -71,14 +71,14 @@ const styles = StyleSheet.create({
     marginBottom: space.md,
   },
   frame: {
-    alignSelf: 'center',
+    alignSelf: 'stretch',
     backgroundColor: colors.surface,
     borderRadius: radius.lg,
     borderWidth: 1,
     borderColor: colors.line,
     padding: space.md,
   },
-  mainImage: { width: 220, height: 220 },
+  mainImage: { width: '100%', height: 520 },
   error: { color: colors.danger, marginTop: space.sm },
   count: { color: colors.accent, marginTop: space.md, fontSize: type.label, fontWeight: '700' },
   copy: { padding: space.md, paddingBottom: space.xl },
