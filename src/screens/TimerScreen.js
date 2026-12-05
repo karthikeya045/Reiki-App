@@ -1,0 +1,162 @@
+import React, { useState } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import Slider from '@react-native-community/slider';
+import { CountdownCircleTimer } from 'react-native-countdown-circle-timer';
+import { useAudioPlayer } from 'expo-audio';
+import { colors, radius, space } from '../theme';
+import { Screen, ScreenHeader } from '../components/Screen';
+
+const bell = require('../../assets/audio/bellsound.mp3');
+
+function formatClock(totalSeconds) {
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+  return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+}
+
+export function TimerScreen({ navigation }) {
+  const player = useAudioPlayer(bell);
+  const [minutes, setMinutes] = useState(3);
+  const [positionCount, setPositionCount] = useState(8);
+  const [positionIndex, setPositionIndex] = useState(0);
+  const [running, setRunning] = useState(false);
+  const [roundKey, setRoundKey] = useState(0);
+  const [finished, setFinished] = useState(false);
+
+  const duration = minutes * 60;
+
+  const playBell = () => {
+    player.seekTo(0);
+    player.play();
+  };
+
+  const reset = () => {
+    setRunning(false);
+    setFinished(false);
+    setPositionIndex(0);
+    setRoundKey((key) => key + 1);
+  };
+
+  return (
+    <Screen>
+      <ScreenHeader title="Session timer" onBack={() => navigation.goBack()} />
+      <View style={styles.body}>
+        <Text style={styles.progress}>
+          {finished ? 'Session complete' : `Position ${positionIndex + 1} of ${positionCount}`}
+        </Text>
+        <CountdownCircleTimer
+          key={`${roundKey}-${duration}`}
+          isPlaying={running}
+          duration={duration}
+          colors={[colors.primary, colors.danger]}
+          colorsTime={[duration, 0]}
+          size={240}
+          strokeWidth={12}
+          onComplete={() => {
+            playBell();
+            if (positionIndex + 1 >= positionCount) {
+              setRunning(false);
+              setFinished(true);
+              return { shouldRepeat: false };
+            }
+            setPositionIndex((index) => index + 1);
+            setRoundKey((key) => key + 1);
+            return { shouldRepeat: false };
+          }}
+        >
+          {({ remainingTime }) => <Text style={styles.clock}>{formatClock(remainingTime)}</Text>}
+        </CountdownCircleTimer>
+
+        <Field
+          label="Minutes on each position"
+          value={minutes}
+          minimum={1}
+          maximum={15}
+          disabled={running}
+          onChange={setMinutes}
+        />
+        <Field
+          label="Number of positions"
+          value={positionCount}
+          minimum={1}
+          maximum={24}
+          disabled={running}
+          onChange={setPositionCount}
+        />
+
+        <View style={styles.actions}>
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => {
+              if (running) {
+                setRunning(false);
+                return;
+              }
+              if (finished) {
+                setFinished(false);
+                setPositionIndex(0);
+                setRoundKey((key) => key + 1);
+              }
+              setRunning(true);
+            }}
+            style={styles.primary}
+          >
+            <Text style={styles.primaryText}>{running ? 'Pause' : 'Start'}</Text>
+          </Pressable>
+          <Pressable accessibilityRole="button" onPress={reset} style={styles.secondary}>
+            <Text style={styles.secondaryText}>Reset</Text>
+          </Pressable>
+        </View>
+      </View>
+    </Screen>
+  );
+}
+
+function Field({ label, value, minimum, maximum, disabled, onChange }) {
+  return (
+    <View style={styles.field}>
+      <View style={styles.fieldHeader}>
+        <Text style={styles.fieldLabel}>{label}</Text>
+        <Text style={styles.fieldValue}>{value}</Text>
+      </View>
+      <Slider
+        disabled={disabled}
+        value={value}
+        minimumValue={minimum}
+        maximumValue={maximum}
+        step={1}
+        onValueChange={onChange}
+        minimumTrackTintColor={colors.primary}
+        maximumTrackTintColor={colors.line}
+        thumbTintColor={colors.accent}
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  body: { flex: 1, alignItems: 'center', paddingHorizontal: space.md },
+  progress: { color: colors.muted, marginBottom: space.md, fontWeight: '600' },
+  clock: { fontSize: 48, fontWeight: '700', color: colors.primary },
+  field: { width: '100%', marginTop: space.md },
+  fieldHeader: { flexDirection: 'row', justifyContent: 'space-between' },
+  fieldLabel: { color: colors.text, fontWeight: '600' },
+  fieldValue: { color: colors.primary, fontWeight: '700' },
+  actions: { flexDirection: 'row', gap: space.sm, marginTop: space.lg },
+  primary: {
+    backgroundColor: colors.primary,
+    borderRadius: radius.md,
+    paddingVertical: 14,
+    paddingHorizontal: space.lg,
+  },
+  primaryText: { color: colors.onPrimary, fontWeight: '700' },
+  secondary: {
+    backgroundColor: colors.surface,
+    borderRadius: radius.md,
+    borderWidth: 1,
+    borderColor: colors.line,
+    paddingVertical: 14,
+    paddingHorizontal: space.lg,
+  },
+  secondaryText: { color: colors.text, fontWeight: '700' },
+});
