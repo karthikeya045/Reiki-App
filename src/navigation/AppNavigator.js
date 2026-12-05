@@ -8,7 +8,7 @@ import { useAuth } from '../context/AuthContext';
 import { LoginScreen } from '../screens/LoginScreen';
 import { HomeScreen } from '../screens/HomeScreen';
 import { ExploreScreen } from '../screens/ExploreScreen';
-import { ProfileScreen } from '../screens/ProfileScreen';
+import { SettingsScreen } from '../screens/SettingsScreen';
 import { SymbolLevelScreen } from '../screens/SymbolLevelScreen';
 import { TimerScreen } from '../screens/TimerScreen';
 import { ContentListScreen } from '../screens/ContentListScreen';
@@ -32,9 +32,8 @@ const navigationTheme = {
   },
 };
 
-const studyScreens = [
+const detailScreens = [
   { name: 'SymbolLevel', component: SymbolLevelScreen },
-  { name: 'Timer', component: TimerScreen },
   { name: 'ContentList', component: ContentListScreen },
   { name: 'Prayer', component: PrayerScreen },
   { name: 'HealingPositions', component: HealingPositionsScreen },
@@ -42,49 +41,32 @@ const studyScreens = [
   { name: 'Tokens', component: TokensScreen },
 ];
 
-function HomeStack() {
-  return (
-    <Stack.Navigator screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="HomeMain" component={HomeScreen} />
-      {studyScreens.map((screen) => (
-        <Stack.Screen key={screen.name} name={screen.name} component={screen.component} />
-      ))}
-    </Stack.Navigator>
-  );
-}
-
 function MainTabs() {
   return (
     <Tab.Navigator
-      screenOptions={{
+      screenOptions={({ route }) => ({
         headerShown: false,
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.muted,
-        tabBarStyle: { backgroundColor: colors.surface, borderTopColor: colors.line },
-      }}
+        tabBarStyle: {
+          backgroundColor: colors.surface,
+          borderTopColor: colors.line,
+        },
+        tabBarIcon: ({ color, size }) => {
+          const icons = {
+            Home: 'home-outline',
+            Explore: 'search-outline',
+            Timer: 'timer-outline',
+            Settings: 'settings-outline',
+          };
+          return <Ionicons name={icons[route.name]} color={color} size={size} />;
+        },
+      })}
     >
-      <Tab.Screen
-        name="HomeTab"
-        component={HomeStack}
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color, size }) => <Ionicons name="home" color={color} size={size} />,
-        }}
-      />
-      <Tab.Screen
-        name="Explore"
-        component={ExploreScreen}
-        options={{
-          tabBarIcon: ({ color, size }) => <Ionicons name="search" color={color} size={size} />,
-        }}
-      />
-      <Tab.Screen
-        name="Profile"
-        component={ProfileScreen}
-        options={{
-          tabBarIcon: ({ color, size }) => <Ionicons name="person" color={color} size={size} />,
-        }}
-      />
+      <Tab.Screen name="Home" component={HomeScreen} />
+      <Tab.Screen name="Explore" component={ExploreScreen} />
+      <Tab.Screen name="Timer" component={TimerScreen} />
+      <Tab.Screen name="Settings" component={SettingsScreen} />
     </Tab.Navigator>
   );
 }
@@ -96,7 +78,12 @@ export function AppNavigator() {
     <NavigationContainer theme={navigationTheme}>
       <Stack.Navigator screenOptions={{ headerShown: false }}>
         {user ? (
-          <Stack.Screen name="Main" component={MainTabs} />
+          <>
+            <Stack.Screen name="Main" component={MainTabs} />
+            {detailScreens.map((screen) => (
+              <Stack.Screen key={screen.name} name={screen.name} component={screen.component} />
+            ))}
+          </>
         ) : (
           <Stack.Screen name="Login" component={LoginScreen} />
         )}

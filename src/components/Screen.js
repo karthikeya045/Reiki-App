@@ -2,13 +2,28 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, space, type } from '../theme';
+import { colors, radius, space, type } from '../theme';
 
-export function Screen({ children, style }) {
+export function Screen({ children, style, withHomeInset = false }) {
   const insets = useSafeAreaInsets();
   return (
-    <View style={[styles.screen, { paddingTop: insets.top }, style]}>
+    <View
+      style={[
+        styles.screen,
+        { paddingTop: insets.top, paddingBottom: withHomeInset ? 0 : insets.bottom },
+        style,
+      ]}
+    >
       {children}
+    </View>
+  );
+}
+
+export function TabTitle({ kicker, title }) {
+  return (
+    <View style={styles.tabTitle}>
+      <Text style={styles.kicker}>{kicker}</Text>
+      <Text style={styles.display}>{title}</Text>
     </View>
   );
 }
@@ -16,21 +31,40 @@ export function Screen({ children, style }) {
 export function ScreenHeader({ title, onBack }) {
   return (
     <View style={styles.header}>
-      {onBack ? (
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Go back"
-          onPress={onBack}
-          style={styles.back}
-        >
-          <Ionicons name="chevron-back" size={22} color={colors.primary} />
-        </Pressable>
-      ) : (
-        <View style={styles.back} />
-      )}
-      <Text style={styles.title} numberOfLines={1}>{title}</Text>
-      <View style={styles.back} />
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="Go back"
+        onPress={onBack}
+        style={styles.back}
+      >
+        <Ionicons name="chevron-back" size={22} color={colors.primary} />
+      </Pressable>
+      <Text style={styles.headerTitle} numberOfLines={1}>{title}</Text>
     </View>
+  );
+}
+
+export function SectionLabel({ children }) {
+  return <Text style={styles.section}>{children}</Text>;
+}
+
+export function NavRow({ icon, title, detail, onPress }) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={title}
+      onPress={onPress}
+      style={({ pressed }) => [styles.row, pressed && styles.pressed]}
+    >
+      <View style={styles.iconWrap}>
+        <Ionicons name={icon} size={18} color={colors.primary} />
+      </View>
+      <View style={styles.rowCopy}>
+        <Text style={styles.rowTitle}>{title}</Text>
+        {detail ? <Text style={styles.rowDetail}>{detail}</Text> : null}
+      </View>
+      <Ionicons name="chevron-forward" size={18} color={colors.muted} />
+    </Pressable>
   );
 }
 
@@ -39,23 +73,73 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.background,
   },
+  tabTitle: {
+    paddingHorizontal: space.md,
+    paddingBottom: space.sm,
+  },
+  kicker: {
+    color: colors.accent,
+    fontSize: type.label,
+    fontWeight: '700',
+    letterSpacing: 0.6,
+    textTransform: 'uppercase',
+  },
+  display: {
+    marginTop: 2,
+    color: colors.text,
+    fontSize: type.display,
+    fontWeight: '700',
+  },
   header: {
-    minHeight: 48,
+    minHeight: 52,
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: space.sm,
+    paddingRight: space.md,
   },
   back: {
-    width: 40,
-    height: 40,
+    width: 44,
+    height: 44,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  title: {
+  headerTitle: {
     flex: 1,
-    textAlign: 'center',
     color: colors.text,
     fontSize: type.title,
     fontWeight: '700',
   },
+  section: {
+    marginTop: space.md,
+    marginBottom: space.sm,
+    marginHorizontal: space.md,
+    color: colors.muted,
+    fontSize: type.label,
+    fontWeight: '700',
+    letterSpacing: 0.5,
+    textTransform: 'uppercase',
+  },
+  row: {
+    marginHorizontal: space.md,
+    marginBottom: space.sm,
+    padding: space.sm,
+    borderRadius: radius.md,
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.line,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.sm,
+  },
+  pressed: { backgroundColor: colors.primarySoft },
+  iconWrap: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: colors.primarySoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  rowCopy: { flex: 1 },
+  rowTitle: { color: colors.text, fontSize: 16, fontWeight: '700' },
+  rowDetail: { color: colors.muted, marginTop: 2, lineHeight: 18 },
 });

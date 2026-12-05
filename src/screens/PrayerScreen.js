@@ -3,7 +3,6 @@ import { ScrollView, StyleSheet, Text } from 'react-native';
 import { colors, space } from '../theme';
 import { prayerSections } from '../data/content';
 import { usePreferences } from '../context/PreferencesContext';
-import { FontScaleControls } from '../components/FontScaleControls';
 import { Screen, ScreenHeader } from '../components/Screen';
 
 export function PrayerScreen({ navigation }) {
@@ -24,7 +23,6 @@ export function PrayerScreen({ navigation }) {
           </Fragment>
         ))}
       </ScrollView>
-      <FontScaleControls />
     </Screen>
   );
 }

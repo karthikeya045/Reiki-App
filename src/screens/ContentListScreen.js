@@ -3,7 +3,6 @@ import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { colors, radius, space } from '../theme';
 import { techniques, treatments } from '../data/content';
 import { usePreferences } from '../context/PreferencesContext';
-import { FontScaleControls } from '../components/FontScaleControls';
 import { Screen, ScreenHeader } from '../components/Screen';
 
 const libraries = {
@@ -48,7 +47,6 @@ export function ContentListScreen({ navigation, route }) {
         ))}
         {visible.length === 0 ? <Text style={styles.empty}>No matches.</Text> : null}
       </ScrollView>
-      <FontScaleControls />
     </Screen>
   );
 }

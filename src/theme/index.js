@@ -1,14 +1,14 @@
 export const colors = {
-  background: '#f6f4fb',
-  surface: '#ffffff',
-  text: '#1e2430',
-  muted: '#5c6570',
-  line: '#e4e0ee',
-  primary: '#4c3f91',
-  primarySoft: '#ece8f8',
-  accent: '#1c7c9c',
-  danger: '#c4564a',
-  onPrimary: '#ffffff',
+  background: '#f3f0ea',
+  surface: '#fffcf8',
+  text: '#1c1915',
+  muted: '#6d655c',
+  line: '#e4ddd2',
+  primary: '#1f4b3a',
+  primarySoft: '#e5efe9',
+  accent: '#8a6232',
+  danger: '#9c3b32',
+  onPrimary: '#fffcf8',
 };
 
 export const space = {
@@ -21,12 +21,13 @@ export const space = {
 
 export const radius = {
   sm: 10,
-  md: 14,
-  lg: 20,
+  md: 16,
+  lg: 22,
 };
 
 export const type = {
-  title: 22,
+  display: 32,
+  title: 20,
   body: 16,
   label: 13,
 };
