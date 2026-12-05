@@ -4,10 +4,12 @@ import { colors, radius, space } from '../theme';
 import { healingPositions } from '../data/content';
 import { usePreferences } from '../context/PreferencesContext';
 import { PageScroll, Screen, ScreenHeader } from '../components/Screen';
+import { PositionDiagram } from '../components/PositionDiagram';
 
 export function HealingPositionsScreen({ navigation, route }) {
   const { fontSize } = usePreferences();
   const focusId = route.params?.focusId;
+  const activeNumber = Number(String(focusId || '').replace('p', '')) || 0;
 
   return (
     <Screen>
@@ -19,6 +21,8 @@ export function HealingPositionsScreen({ navigation, route }) {
         {['Front', 'Back'].map((side) => (
           <View key={side}>
             <Text style={styles.group}>{side}</Text>
+            <PositionDiagram side={side} activeNumber={activeNumber} />
+            <Text style={styles.caption}>Numbers on the sketch match the places below.</Text>
             {healingPositions.map((item, index) => {
               if (item.side !== side) return null;
               const highlighted = item.id === focusId;
@@ -50,6 +54,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0.5,
     textTransform: 'uppercase',
   },
+  caption: { color: colors.muted, marginBottom: space.sm, fontSize: 13 },
   list: { padding: space.md, paddingBottom: space.xl },
   row: {
     flexDirection: 'row',

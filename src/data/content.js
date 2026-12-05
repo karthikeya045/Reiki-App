@@ -137,13 +137,13 @@ export const healingPositions = [
 ];
 
 export const chakras = [
-  { id: 'root', name: 'Root', color: '#c4564a', place: 'Base of the spine', note: 'Study theme: steadiness and the feeling of being in the body.' },
-  { id: 'sacral', name: 'Sacral', color: '#e08a3c', place: 'Lower abdomen', note: 'Study theme: emotion, creativity, and ease of movement.' },
-  { id: 'solar', name: 'Solar plexus', color: '#d4a017', place: 'Upper abdomen', note: 'Study theme: confidence and personal direction.' },
-  { id: 'heart', name: 'Heart', color: '#3d9a6a', place: 'Centre of the chest', note: 'Hands rest over the chest. A place on the session map, not a medical chart.' },
-  { id: 'throat', name: 'Throat', color: '#3d8ec9', place: 'Throat', note: 'Hands rest beside the neck, without pressure.' },
-  { id: 'brow', name: 'Brow', color: '#4c3f91', place: 'Forehead', note: 'Study theme: attention and imagination. Not a claim of psychic ability.' },
-  { id: 'crown', name: 'Crown', color: '#8e7cc3', place: 'Top of the head', note: 'Hands lightly over the top of the head. The manual uses this centre as part of the session map.' },
+  { id: 'root', name: 'Root', symbol: 'LAM', frequency: '256 Hz', color: '#ef1818', place: 'Base of the spine', note: 'Red lotus with a downward triangle and लं. Study theme: steadiness and the feeling of being in the body.' },
+  { id: 'sacral', name: 'Sacral', symbol: 'VAM', frequency: '288 Hz', color: '#ff9000', place: 'Lower abdomen', note: 'Orange lotus with a downward triangle and वं. Study theme: emotion, creativity, and ease of movement.' },
+  { id: 'solar', name: 'Solar plexus', symbol: 'RAM', frequency: '320 Hz', color: '#ffb800', place: 'Upper abdomen', note: 'Yellow lotus with a downward triangle and रं. Study theme: confidence and personal direction.' },
+  { id: 'heart', name: 'Heart', symbol: 'YAM', frequency: '341 Hz', color: '#15b54f', place: 'Centre of the chest', note: 'Green lotus with a downward triangle and यं. Hands rest over the chest. A place on the session map, not a medical chart.' },
+  { id: 'throat', name: 'Throat', symbol: 'HAM', frequency: '384 Hz', color: '#0084ef', place: 'Throat', note: 'Blue lotus with a downward triangle and हं. Hands rest beside the neck, without pressure.' },
+  { id: 'brow', name: 'Brow', symbol: 'OM', frequency: '426 Hz', color: '#6231d9', place: 'Forehead', note: 'Indigo lotus with a downward triangle and ॐ. Study theme: attention. Not a claim of psychic ability.' },
+  { id: 'crown', name: 'Crown', symbol: 'OM', frequency: '480 Hz', color: '#b963dd', place: 'Top of the head', note: 'Violet lotus with ॐ in the centre. Hands rest lightly over the top of the head.' },
 ];
 
 export const tokens = [

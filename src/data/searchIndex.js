@@ -66,7 +66,7 @@ export function buildSearchIndex() {
       id: `chakra-${item.id}`,
       title: item.name,
       detail: 'Chakra',
-      haystack: `${item.name} ${item.place} ${item.note}`,
+      haystack: `${item.name} ${item.place} ${item.note} ${item.symbol} ${item.frequency}`,
       screen: 'Chakras',
       params: { focusId: item.id },
     });
