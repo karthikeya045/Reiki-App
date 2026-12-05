@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Image, Pressable, ScrollView, Text, View } from 'react-native';
 import { radius, space, type } from '../theme';
 import { useStyles } from '../theme/useColors';
@@ -26,10 +26,9 @@ export function SymbolGallery({ level, initialSymbolId }) {
     <PageScroll contentContainerStyle={styles.copy}>
       <Text style={styles.summary}>{level.summary}</Text>
       <View style={styles.frame}>
-        <Image
+        <FittedImage
+          key={symbol.id}
           source={symbol.image}
-          style={styles.mainImage}
-          resizeMode="contain"
           accessibilityLabel={symbol.name}
           onError={() => setImageFailed(true)}
         />
@@ -58,13 +57,65 @@ export function SymbolGallery({ level, initialSymbolId }) {
               onPress={() => choose(index)}
               style={[styles.thumbButton, active && styles.thumbActive]}
             >
-              <Image source={item.image} style={styles.thumb} resizeMode="contain" />
+              <FittedImage source={item.image} style={styles.thumb} />
               <Text style={styles.thumbLabel} numberOfLines={1}>{item.name}</Text>
             </Pressable>
           );
         })}
       </ScrollView>
     </PageScroll>
+  );
+}
+
+function assetRatio(source) {
+  const resolved = Image.resolveAssetSource?.(source);
+  if (resolved?.width > 0 && resolved?.height > 0) {
+    return resolved.width / resolved.height;
+  }
+  return null;
+}
+
+function FittedImage({ source, style, onError, accessibilityLabel }) {
+  const imageRef = useRef(null);
+  const [ratio, setRatio] = useState(() => assetRatio(source));
+  const [width, setWidth] = useState(0);
+  const height = width > 0 && ratio ? Math.max(1, Math.round(width / ratio)) : 1;
+
+  const readSize = () => {
+    const node = imageRef.current;
+    const element = node?.naturalWidth ? node : node?.querySelector?.('img');
+    const sourceWidth = element?.naturalWidth;
+    const sourceHeight = element?.naturalHeight;
+    if (sourceWidth > 0 && sourceHeight > 0) {
+      setRatio(sourceWidth / sourceHeight);
+    }
+  };
+
+  useEffect(() => {
+    setRatio(assetRatio(source));
+    readSize();
+  }, [source]);
+
+  return (
+    <View
+      style={{ width: '100%' }}
+      onLayout={(event) => {
+        const nextWidth = Math.round(event.nativeEvent.layout.width);
+        if (nextWidth > 0) {
+          setWidth((current) => (current === nextWidth ? current : nextWidth));
+        }
+      }}
+    >
+      <Image
+        ref={imageRef}
+        source={source}
+        accessibilityLabel={accessibilityLabel}
+        resizeMode="contain"
+        onError={onError}
+        onLoad={readSize}
+        style={[style, { width: '100%', height }]}
+      />
+    </View>
   );
 }
 
@@ -82,7 +133,6 @@ const makeStyles = (colors) => ({
     borderColor: colors.line,
     padding: space.md,
   },
-  mainImage: { width: '100%', height: 520 },
   error: { color: colors.danger, marginTop: space.sm },
   count: { color: colors.accent, marginTop: space.md, fontSize: type.label, fontWeight: '700' },
   copy: { padding: space.md, paddingBottom: space.xl },
@@ -99,6 +149,6 @@ const makeStyles = (colors) => ({
     padding: 4,
   },
   thumbActive: { borderColor: colors.primary },
-  thumb: { width: '100%', height: 56, borderRadius: 8 },
+  thumb: { width: '100%', borderRadius: 8 },
   thumbLabel: { fontSize: 10, textAlign: 'center', color: colors.text, marginTop: 4 },
 });

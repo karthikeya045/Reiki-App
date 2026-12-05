@@ -13,7 +13,7 @@ export function LoginScreen() {
   const styles = useStyles(makeStyles);
   const [mode, setMode] = useState('sign-in');
   const [email, setEmail] = useState(demoEmail);
-  const [password, setPassword] = useState('');
+  const [password, setPassword] = useState(demoPassword);
   const [message, setMessage] = useState('');
 
   const submit = () => {
