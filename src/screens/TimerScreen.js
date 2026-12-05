@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import Slider from '@react-native-community/slider';
 import { CountdownCircleTimer } from 'react-native-countdown-circle-timer';
 import { useAudioPlayer } from 'expo-audio';
-import { colors, radius, space } from '../theme';
+import { radius, space } from '../theme';
+import { useColors, useStyles } from '../theme/useColors';
 import { usePreferences } from '../context/PreferencesContext';
+import { useI18n } from '../i18n';
 import { Screen, TabTitle, PageScroll } from '../components/Screen';
 
 const bell = require('../../assets/audio/bellsound.mp3');
@@ -18,6 +20,9 @@ function formatClock(totalSeconds) {
 export function TimerScreen() {
   const player = useAudioPlayer(bell);
   const { bellEnabled, defaultMinutes, defaultPositions } = usePreferences();
+  const { t } = useI18n();
+  const colors = useColors();
+  const styles = useStyles(makeStyles);
   const [minutes, setMinutes] = useState(defaultMinutes);
   const [positionCount, setPositionCount] = useState(defaultPositions);
   const [positionIndex, setPositionIndex] = useState(0);
@@ -48,11 +53,11 @@ export function TimerScreen() {
 
   return (
     <Screen withHomeInset>
-      <TabTitle kicker="Practice" title="Timer" />
+      <TabTitle kicker={t('kicker.practice')} title={t('title.timer')} />
       <PageScroll contentContainerStyle={styles.scroll}>
       <View style={styles.body}>
         <Text style={styles.progress}>
-          {finished ? 'Session complete' : `Position ${positionIndex + 1} of ${positionCount}`}
+          {finished ? t('timer.complete') : `${t('timer.position')} ${positionIndex + 1} / ${positionCount}`}
         </Text>
         <CountdownCircleTimer
           key={`${roundKey}-${duration}`}
@@ -78,7 +83,7 @@ export function TimerScreen() {
         </CountdownCircleTimer>
 
         <Field
-          label="Minutes on each position"
+          label={t('timer.minutes')}
           value={minutes}
           minimum={1}
           maximum={15}
@@ -86,7 +91,7 @@ export function TimerScreen() {
           onChange={setMinutes}
         />
         <Field
-          label="Number of positions"
+          label={t('timer.count')}
           value={positionCount}
           minimum={1}
           maximum={24}
@@ -111,10 +116,10 @@ export function TimerScreen() {
             }}
             style={styles.primary}
           >
-            <Text style={styles.primaryText}>{running ? 'Pause' : 'Start'}</Text>
+            <Text style={styles.primaryText}>{running ? t('timer.pause') : t('timer.start')}</Text>
           </Pressable>
           <Pressable accessibilityRole="button" onPress={reset} style={styles.secondary}>
-            <Text style={styles.secondaryText}>Reset</Text>
+            <Text style={styles.secondaryText}>{t('timer.reset')}</Text>
           </Pressable>
         </View>
       </View>
@@ -124,6 +129,8 @@ export function TimerScreen() {
 }
 
 function Field({ label, value, minimum, maximum, disabled, onChange }) {
+  const colors = useColors();
+  const styles = useStyles(makeStyles);
   return (
     <View style={styles.field}>
       <View style={styles.fieldHeader}>
@@ -145,7 +152,7 @@ function Field({ label, value, minimum, maximum, disabled, onChange }) {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors) => ({
   body: { alignItems: 'center', paddingHorizontal: space.md, width: '100%' },
   scroll: { paddingBottom: space.xl, alignItems: 'center' },
   progress: { color: colors.muted, marginBottom: space.md, fontWeight: '600' },

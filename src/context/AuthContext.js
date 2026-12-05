@@ -20,7 +20,7 @@ export function AuthProvider({ children }) {
         (item) => item.email.toLowerCase() === email.trim().toLowerCase() && item.password === password,
       );
       if (!account) {
-        return { ok: false, message: 'Email or password does not match.' };
+        return { ok: false, message: 'error.mismatch' };
       }
       setUser({ email: account.email });
       return { ok: true };
@@ -28,13 +28,13 @@ export function AuthProvider({ children }) {
     register(email, password) {
       const trimmed = email.trim().toLowerCase();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
-        return { ok: false, message: 'Enter a valid email address.' };
+        return { ok: false, message: 'error.email' };
       }
       if (password.length < 6) {
-        return { ok: false, message: 'Use at least 6 characters for the password.' };
+        return { ok: false, message: 'error.password' };
       }
       if (accounts.some((item) => item.email.toLowerCase() === trimmed)) {
-        return { ok: false, message: 'That email is already registered on this device.' };
+        return { ok: false, message: 'error.exists' };
       }
       setAccounts((current) => [...current, { email: trimmed, password }]);
       setUser({ email: trimmed });

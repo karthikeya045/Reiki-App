@@ -1,10 +1,13 @@
 import React from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, radius, space, type } from '../theme';
+import { radius, space, type } from '../theme';
+import { useColors, useStyles } from '../theme/useColors';
+import { useI18n } from '../i18n';
 
 export function Screen({ children, style, withHomeInset = false }) {
+  const styles = useScreenStyles();
   const insets = useSafeAreaInsets();
   return (
     <View
@@ -20,6 +23,7 @@ export function Screen({ children, style, withHomeInset = false }) {
 }
 
 export function TabTitle({ kicker, title }) {
+  const styles = useScreenStyles();
   return (
     <View style={styles.tabTitle}>
       <Text style={styles.kicker}>{kicker}</Text>
@@ -29,11 +33,14 @@ export function TabTitle({ kicker, title }) {
 }
 
 export function ScreenHeader({ title, onBack }) {
+  const styles = useScreenStyles();
+  const colors = useColors();
+  const { t } = useI18n();
   return (
     <View style={styles.header}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel="Go back"
+        accessibilityLabel={t('back')}
         onPress={onBack}
         style={styles.back}
       >
@@ -45,6 +52,7 @@ export function ScreenHeader({ title, onBack }) {
 }
 
 export function PageScroll({ children, contentContainerStyle, horizontal = false }) {
+  const styles = useScreenStyles();
   return (
     <ScrollView
       style={styles.fill}
@@ -61,10 +69,13 @@ export function PageScroll({ children, contentContainerStyle, horizontal = false
 }
 
 export function SectionLabel({ children }) {
+  const styles = useScreenStyles();
   return <Text style={styles.section}>{children}</Text>;
 }
 
 export function NavRow({ icon, title, detail, onPress }) {
+  const styles = useScreenStyles();
+  const colors = useColors();
   return (
     <Pressable
       accessibilityRole="button"
@@ -84,7 +95,11 @@ export function NavRow({ icon, title, detail, onPress }) {
   );
 }
 
-const styles = StyleSheet.create({
+function useScreenStyles() {
+  return useStyles(makeStyles);
+}
+
+const makeStyles = (colors) => ({
   screen: {
     flex: 1,
     overflow: 'hidden',

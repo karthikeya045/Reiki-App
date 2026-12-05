@@ -10,6 +10,8 @@ const defaults = {
   bellEnabled: true,
   defaultMinutes: 3,
   defaultPositions: 8,
+  theme: 'light',
+  language: 'en',
 };
 
 const PreferencesContext = createContext(null);
@@ -62,6 +64,18 @@ export function PreferencesProvider({ children }) {
       setPreferences((current) => ({
         ...current,
         defaultPositions: clamp(defaultPositions, 1, 24),
+      }));
+    },
+    setTheme(theme) {
+      setPreferences((current) => ({
+        ...current,
+        theme: theme === 'dark' ? 'dark' : 'light',
+      }));
+    },
+    setLanguage(language) {
+      setPreferences((current) => ({
+        ...current,
+        language: language === 'te' ? 'te' : 'en',
       }));
     },
   }), [preferences, ready]);

@@ -1,4 +1,4 @@
-export const colors = {
+const light = {
   background: '#f3f0ea',
   surface: '#fffcf8',
   text: '#1c1915',
@@ -10,6 +10,22 @@ export const colors = {
   danger: '#9c3b32',
   onPrimary: '#fffcf8',
 };
+
+const dark = {
+  background: '#12161c',
+  surface: '#1c242e',
+  text: '#f4f1ea',
+  muted: '#b7aea3',
+  line: '#31404e',
+  primary: '#7eb6e0',
+  primarySoft: '#1a3348',
+  accent: '#e0b07a',
+  danger: '#f0a09a',
+  onPrimary: '#10202c',
+};
+
+export const palettes = { light, dark };
+export const colors = light;
 
 export const space = {
   xs: 6,

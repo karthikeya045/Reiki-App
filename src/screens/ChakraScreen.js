@@ -1,37 +1,42 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { colors, radius, space } from '../theme';
+import { Text, View } from 'react-native';
+import { radius, space } from '../theme';
+import { useStyles } from '../theme/useColors';
 import { chakras } from '../data/content';
+import { useI18n } from '../i18n';
 import { PageScroll, Screen, ScreenHeader } from '../components/Screen';
 import { ChakraGlyph } from '../components/ChakraGlyph';
 
 export function ChakraScreen({ navigation, route }) {
   const focusId = route.params?.focusId;
+  const { t, localize } = useI18n();
+  const styles = useStyles(makeStyles);
 
   return (
     <Screen>
-      <ScreenHeader title="Chakras" onBack={() => navigation.goBack()} />
+      <ScreenHeader title={t('chakras.title')} onBack={() => navigation.goBack()} />
       <PageScroll contentContainerStyle={styles.list}>
-        <Text style={styles.intro}>
-          Seven centres from the class manual. Each card shows the traditional mark, the seed syllable, and a study pitch from the C = 256 Hz scale. Schools use other pitches. These are not medical frequencies.
-        </Text>
-        {chakras.map((item) => (
+        <Text style={styles.intro}>{t('chakras.intro')}</Text>
+        {chakras.map((item) => {
+          const copy = localize('chakras', item);
+          return (
           <View key={item.id} style={[styles.card, item.id === focusId && styles.highlighted]}>
             <ChakraGlyph id={item.id} />
             <View style={styles.copy}>
-              <Text style={styles.name}>{item.name}</Text>
+              <Text style={styles.name}>{copy.name}</Text>
               <Text style={styles.meta}>{item.symbol} · {item.frequency}</Text>
-              <Text style={styles.place}>{item.place}</Text>
-              <Text style={styles.note}>{item.note}</Text>
+              <Text style={styles.place}>{copy.place}</Text>
+              <Text style={styles.note}>{copy.note}</Text>
             </View>
           </View>
-        ))}
+          );
+        })}
       </PageScroll>
     </Screen>
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors) => ({
   intro: { color: colors.muted, marginBottom: space.sm, lineHeight: 20 },
   list: { padding: space.md, paddingBottom: space.xl },
   card: {

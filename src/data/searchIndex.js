@@ -1,16 +1,23 @@
 import { chakras, handbook, healingPositions, techniques, tokens, treatments } from './content';
 import { symbolLevels } from './symbols';
+import { localizeLevelData, localizeRecord } from '../i18n';
+import { ui } from '../i18n/ui';
 
-export function buildSearchIndex() {
+function label(language, key) {
+  return ui[language]?.[key] ?? ui.en[key];
+}
+
+export function buildSearchIndex(language = 'en') {
   const items = [];
 
   symbolLevels.forEach((level) => {
-    level.symbols.forEach((symbol) => {
+    const localized = localizeLevelData(level, language);
+    localized.symbols.forEach((symbol) => {
       items.push({
         id: `symbol-${symbol.id}`,
         title: symbol.name,
-        detail: level.title,
-        haystack: `${symbol.name} ${symbol.summary} ${level.title}`,
+        detail: localized.title,
+        haystack: `${symbol.name} ${symbol.summary} ${localized.title}`,
         screen: 'SymbolLevel',
         params: { levelId: level.id, symbolId: symbol.id },
       });
@@ -18,66 +25,73 @@ export function buildSearchIndex() {
   });
 
   handbook.forEach((item) => {
+    const copy = localizeRecord('handbook', item, language);
     items.push({
       id: `handbook-${item.id}`,
-      title: item.title,
-      detail: 'Study notes',
-      haystack: `${item.title} ${item.description}`,
+      title: copy.title,
+      detail: label(language, 'detail.notes'),
+      haystack: `${copy.title} ${copy.description}`,
       screen: 'ContentList',
       params: { kind: 'handbook', focusId: item.id },
     });
   });
 
   techniques.forEach((item) => {
+    const copy = localizeRecord('techniques', item, language);
     items.push({
       id: `technique-${item.id}`,
-      title: item.title,
-      detail: 'Technique',
-      haystack: `${item.title} ${item.description}`,
+      title: copy.title,
+      detail: label(language, 'detail.technique'),
+      haystack: `${copy.title} ${copy.description}`,
       screen: 'ContentList',
       params: { kind: 'techniques', focusId: item.id },
     });
   });
 
   treatments.forEach((item) => {
+    const copy = localizeRecord('treatments', item, language);
     items.push({
       id: `treatment-${item.id}`,
-      title: item.title,
-      detail: 'Treatment',
-      haystack: `${item.title} ${item.description}`,
+      title: copy.title,
+      detail: label(language, 'detail.treatment'),
+      haystack: `${copy.title} ${copy.description}`,
       screen: 'ContentList',
       params: { kind: 'treatments', focusId: item.id },
     });
   });
 
   healingPositions.forEach((item) => {
+    const copy = localizeRecord('positions', item, language);
+    const side = label(language, item.side === 'Back' ? 'backSide' : 'front');
     items.push({
       id: `position-${item.id}`,
-      title: item.area,
-      detail: `Position · ${item.side}`,
-      haystack: `${item.area} ${item.note} ${item.side}`,
+      title: copy.area,
+      detail: `${label(language, 'detail.position')} · ${side}`,
+      haystack: `${copy.area} ${copy.note} ${side}`,
       screen: 'HealingPositions',
       params: { focusId: item.id },
     });
   });
 
   chakras.forEach((item) => {
+    const copy = localizeRecord('chakras', item, language);
     items.push({
       id: `chakra-${item.id}`,
-      title: item.name,
-      detail: 'Chakra',
-      haystack: `${item.name} ${item.place} ${item.note} ${item.symbol} ${item.frequency}`,
+      title: copy.name,
+      detail: label(language, 'detail.chakra'),
+      haystack: `${copy.name} ${copy.place} ${copy.note} ${item.symbol} ${item.frequency}`,
       screen: 'Chakras',
       params: { focusId: item.id },
     });
   });
 
   tokens.forEach((item) => {
+    const copy = localizeRecord('tokens', item, language);
     items.push({
       id: `token-${item.id}`,
-      title: item.title,
-      detail: 'Session focus',
-      haystack: `${item.title} ${item.description}`,
+      title: copy.title,
+      detail: label(language, 'detail.focus'),
+      haystack: `${copy.title} ${copy.description}`,
       screen: 'Tokens',
       params: { focusId: item.id },
     });

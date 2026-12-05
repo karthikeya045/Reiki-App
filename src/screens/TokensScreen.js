@@ -1,31 +1,36 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { colors, radius, space } from '../theme';
+import { Text, View } from 'react-native';
+import { radius, space } from '../theme';
+import { useStyles } from '../theme/useColors';
 import { tokens } from '../data/content';
+import { useI18n } from '../i18n';
 import { PageScroll, Screen, ScreenHeader } from '../components/Screen';
 
 export function TokensScreen({ navigation, route }) {
   const focusId = route.params?.focusId;
+  const { t, localize } = useI18n();
+  const styles = useStyles(makeStyles);
 
   return (
     <Screen>
-      <ScreenHeader title="Session focus" onBack={() => navigation.goBack()} />
+      <ScreenHeader title={t('focus.title')} onBack={() => navigation.goBack()} />
       <PageScroll contentContainerStyle={styles.list}>
-        <Text style={styles.intro}>
-          A focus gives a distant session somewhere for your attention to rest. Ask before you use another person's name, photo, or object.
-        </Text>
-        {tokens.map((item) => (
+        <Text style={styles.intro}>{t('focus.intro')}</Text>
+        {tokens.map((item) => {
+          const copy = localize('tokens', item);
+          return (
           <View key={item.id} style={[styles.card, item.id === focusId && styles.highlighted]}>
-            <Text style={styles.title}>{item.title}</Text>
-            <Text style={styles.body}>{item.description}</Text>
+            <Text style={styles.title}>{copy.title}</Text>
+            <Text style={styles.body}>{copy.description}</Text>
           </View>
-        ))}
+          );
+        })}
       </PageScroll>
     </Screen>
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors) => ({
   intro: { color: colors.muted, marginBottom: space.sm, lineHeight: 20 },
   list: { padding: space.md, paddingBottom: space.xl },
   card: {

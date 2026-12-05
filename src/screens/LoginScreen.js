@@ -1,11 +1,16 @@
 import React, { useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { colors, radius, space } from '../theme';
+import { Pressable, Text, TextInput, View } from 'react-native';
+import { radius, space } from '../theme';
+import { useColors, useStyles } from '../theme/useColors';
 import { useAuth } from '../context/AuthContext';
+import { useI18n } from '../i18n';
 import { Screen, PageScroll } from '../components/Screen';
 
 export function LoginScreen() {
   const { signIn, register, demoEmail, demoPassword } = useAuth();
+  const { t } = useI18n();
+  const colors = useColors();
+  const styles = useStyles(makeStyles);
   const [mode, setMode] = useState('sign-in');
   const [email, setEmail] = useState(demoEmail);
   const [password, setPassword] = useState('');
@@ -13,17 +18,15 @@ export function LoginScreen() {
 
   const submit = () => {
     const result = mode === 'sign-in' ? signIn(email, password) : register(email, password);
-    setMessage(result.ok ? '' : result.message);
+    setMessage(result.ok ? '' : t(result.message));
   };
 
   return (
     <Screen>
       <PageScroll contentContainerStyle={styles.scroll}>
-      <Text style={styles.kicker}>Reiki</Text>
-      <Text style={styles.title}>Study notebook</Text>
-      <Text style={styles.lead}>
-        Symbols, positions, and timed sessions. A new account lasts until this app session ends.
-      </Text>
+      <Text style={styles.kicker}>{t('login.kicker')}</Text>
+      <Text style={styles.title}>{t('login.title')}</Text>
+      <Text style={styles.lead}>{t('login.lead')}</Text>
 
       <View style={styles.card}>
         <TextInput
@@ -32,23 +35,23 @@ export function LoginScreen() {
           autoCapitalize="none"
           autoCorrect={false}
           keyboardType="email-address"
-          placeholder="Email"
+          placeholder={t('login.email')}
           placeholderTextColor={colors.muted}
           style={styles.input}
-          accessibilityLabel="Email"
+          accessibilityLabel={t('login.email')}
         />
         <TextInput
           value={password}
           onChangeText={setPassword}
           secureTextEntry
-          placeholder="Password"
+          placeholder={t('login.password')}
           placeholderTextColor={colors.muted}
           style={styles.input}
-          accessibilityLabel="Password"
+          accessibilityLabel={t('login.password')}
         />
         {message ? <Text style={styles.error}>{message}</Text> : null}
         <Pressable accessibilityRole="button" onPress={submit} style={styles.primary}>
-          <Text style={styles.primaryText}>{mode === 'sign-in' ? 'Sign in' : 'Create account'}</Text>
+          <Text style={styles.primaryText}>{mode === 'sign-in' ? t('login.signIn') : t('login.create')}</Text>
         </Pressable>
       </View>
 
@@ -60,16 +63,16 @@ export function LoginScreen() {
         }}
       >
         <Text style={styles.switchText}>
-          {mode === 'sign-in' ? 'Create an account' : 'Use an existing account'}
+          {mode === 'sign-in' ? t('login.switchCreate') : t('login.switchExisting')}
         </Text>
       </Pressable>
-      <Text style={styles.hint}>Practice sign-in: {demoEmail} / {demoPassword}</Text>
+      <Text style={styles.hint}>{t('login.hint')}: {demoEmail} / {demoPassword}</Text>
       </PageScroll>
     </Screen>
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors) => ({
   scroll: {
     flexGrow: 1,
     justifyContent: 'center',

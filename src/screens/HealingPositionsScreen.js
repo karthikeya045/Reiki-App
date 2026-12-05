@@ -1,37 +1,40 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { colors, radius, space } from '../theme';
+import { Text, View } from 'react-native';
+import { radius, space } from '../theme';
+import { useStyles } from '../theme/useColors';
 import { healingPositions } from '../data/content';
 import { usePreferences } from '../context/PreferencesContext';
+import { useI18n } from '../i18n';
 import { PageScroll, Screen, ScreenHeader } from '../components/Screen';
 import { PositionDiagram } from '../components/PositionDiagram';
 
 export function HealingPositionsScreen({ navigation, route }) {
   const { fontSize } = usePreferences();
+  const { t, localize } = useI18n();
+  const styles = useStyles(makeStyles);
   const focusId = route.params?.focusId;
   const activeNumber = Number(String(focusId || '').replace('p', '')) || 0;
 
   return (
     <Screen>
-      <ScreenHeader title="24 positions" onBack={() => navigation.goBack()} />
+      <ScreenHeader title={t('positions.title')} onBack={() => navigation.goBack()} />
       <PageScroll contentContainerStyle={styles.list}>
-        <Text style={styles.intro}>
-          Twelve places on the front, then twelve on the back. In class each place is held for about three to five minutes. This is a practice map, not a medical treatment plan.
-        </Text>
+        <Text style={styles.intro}>{t('positions.intro')}</Text>
         {['Front', 'Back'].map((side) => (
           <View key={side}>
-            <Text style={styles.group}>{side}</Text>
+            <Text style={styles.group}>{t(side === 'Front' ? 'front' : 'backSide')}</Text>
             <PositionDiagram side={side} activeNumber={activeNumber} />
-            <Text style={styles.caption}>Numbers on the sketch match the places below.</Text>
+            <Text style={styles.caption}>{t('positions.caption')}</Text>
             {healingPositions.map((item, index) => {
               if (item.side !== side) return null;
+              const copy = localize('positions', item);
               const highlighted = item.id === focusId;
               return (
                 <View key={item.id} style={[styles.row, highlighted && styles.highlighted]}>
                   <Text style={styles.index}>{index + 1}</Text>
                   <View style={styles.copy}>
-                    <Text style={[styles.area, { fontSize }]}>{item.area}</Text>
-                    <Text style={[styles.note, { fontSize: Math.max(14, fontSize - 1) }]}>{item.note}</Text>
+                    <Text style={[styles.area, { fontSize }]}>{copy.area}</Text>
+                    <Text style={[styles.note, { fontSize: Math.max(14, fontSize - 1) }]}>{copy.note}</Text>
                   </View>
                 </View>
               );
@@ -43,7 +46,7 @@ export function HealingPositionsScreen({ navigation, route }) {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors) => ({
   intro: { color: colors.muted, marginBottom: space.sm, lineHeight: 20 },
   group: {
     marginTop: space.md,

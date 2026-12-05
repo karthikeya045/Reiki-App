@@ -1,25 +1,32 @@
 import React, { useMemo, useState } from 'react';
-import { FlatList, StyleSheet, Text, TextInput, View } from 'react-native';
-import { colors, radius, space } from '../theme';
+import { FlatList, Text, TextInput, View } from 'react-native';
+import { radius, space } from '../theme';
+import { useColors, useStyles } from '../theme/useColors';
+import { usePreferences } from '../context/PreferencesContext';
+import { useI18n } from '../i18n';
 import { buildSearchIndex, filterSearchIndex } from '../data/searchIndex';
 import { NavRow, Screen, TabTitle } from '../components/Screen';
 
 export function ExploreScreen({ navigation }) {
   const [query, setQuery] = useState('');
-  const index = useMemo(() => buildSearchIndex(), []);
+  const { language } = usePreferences();
+  const { t } = useI18n();
+  const colors = useColors();
+  const styles = useStyles(makeStyles);
+  const index = useMemo(() => buildSearchIndex(language), [language]);
   const results = useMemo(() => filterSearchIndex(index, query), [index, query]);
 
   return (
     <Screen withHomeInset>
-      <TabTitle kicker="Library" title="Explore" />
+      <TabTitle kicker={t('kicker.library')} title={t('title.explore')} />
       <View style={styles.searchWrap}>
         <TextInput
           value={query}
           onChangeText={setQuery}
-          placeholder="Symbols, positions, techniques"
+          placeholder={t('search.placeholder')}
           placeholderTextColor={colors.muted}
           style={styles.input}
-          accessibilityLabel="Search the study library"
+          accessibilityLabel={t('search.label')}
           autoCorrect={false}
         />
       </View>
@@ -31,7 +38,7 @@ export function ExploreScreen({ navigation }) {
         contentContainerStyle={styles.list}
         ListEmptyComponent={
           <Text style={styles.empty}>
-            {query.trim() ? 'Nothing matches that search.' : 'Search the study library.'}
+            {query.trim() ? t('search.none') : t('search.empty')}
           </Text>
         }
         renderItem={({ item }) => (
@@ -47,7 +54,7 @@ export function ExploreScreen({ navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors) => ({
   searchWrap: { paddingHorizontal: space.md, marginBottom: space.sm },
   input: {
     backgroundColor: colors.surface,

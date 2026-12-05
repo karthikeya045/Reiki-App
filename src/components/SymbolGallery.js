@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { colors, radius, space, type } from '../theme';
+import { Image, Pressable, ScrollView, Text, View } from 'react-native';
+import { radius, space, type } from '../theme';
+import { useStyles } from '../theme/useColors';
+import { useI18n } from '../i18n';
 import { PageScroll } from './Screen';
 
 export function SymbolGallery({ level, initialSymbolId }) {
@@ -12,6 +14,8 @@ export function SymbolGallery({ level, initialSymbolId }) {
   }, [initialIndex]);
   const [imageFailed, setImageFailed] = useState(false);
   const symbol = level.symbols[selected];
+  const { t } = useI18n();
+  const styles = useStyles(makeStyles);
 
   const choose = (index) => {
     setImageFailed(false);
@@ -30,7 +34,7 @@ export function SymbolGallery({ level, initialSymbolId }) {
           onError={() => setImageFailed(true)}
         />
       </View>
-      {imageFailed ? <Text style={styles.error}>This image could not be shown.</Text> : null}
+      {imageFailed ? <Text style={styles.error}>{t('image.missing')}</Text> : null}
       <Text style={styles.count}>{selected + 1} of {level.symbols.length}</Text>
       <Text style={styles.name}>{symbol.name}</Text>
       <Text style={styles.body}>{symbol.summary}</Text>
@@ -64,7 +68,7 @@ export function SymbolGallery({ level, initialSymbolId }) {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors) => ({
   summary: {
     color: colors.muted,
     lineHeight: 20,

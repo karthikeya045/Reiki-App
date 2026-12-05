@@ -1,14 +1,16 @@
 import React, { useMemo, useState } from 'react';
-import { StyleSheet, Text, TextInput, View } from 'react-native';
-import { colors, radius, space } from '../theme';
+import { Text, TextInput, View } from 'react-native';
+import { radius, space } from '../theme';
+import { useColors, useStyles } from '../theme/useColors';
 import { handbook, techniques, treatments } from '../data/content';
 import { usePreferences } from '../context/PreferencesContext';
+import { useI18n } from '../i18n';
 import { PageScroll, Screen, ScreenHeader } from '../components/Screen';
 
 const libraries = {
-  handbook: { title: 'Study notes', items: handbook },
-  techniques: { title: 'Techniques', items: techniques },
-  treatments: { title: 'Treatments', items: treatments },
+  handbook: { titleKey: 'lib.notes', searchKey: 'search.notes', kind: 'handbook', items: handbook },
+  techniques: { titleKey: 'lib.techniques', searchKey: 'search.techniques', kind: 'techniques', items: techniques },
+  treatments: { titleKey: 'lib.treatments', searchKey: 'search.treatments', kind: 'treatments', items: treatments },
 };
 
 export function ContentListScreen({ navigation, route }) {
@@ -17,45 +19,53 @@ export function ContentListScreen({ navigation, route }) {
   const focusId = route.params?.focusId;
   const [query, setQuery] = useState('');
   const { fontSize } = usePreferences();
+  const { t, localize } = useI18n();
+  const colors = useColors();
+  const styles = useStyles(makeStyles);
+  const title = t(library.titleKey);
 
   const visible = useMemo(() => {
     const needle = query.trim().toLowerCase();
     const matched = library.items.filter((item) => {
+      const copy = localize(library.kind, item);
       if (!needle) return true;
-      return `${item.title} ${item.description}`.toLowerCase().includes(needle);
+      return `${copy.title} ${copy.description}`.toLowerCase().includes(needle);
     });
     if (!focusId) return matched;
     return [...matched].sort((a, b) => Number(b.id === focusId) - Number(a.id === focusId));
-  }, [library.items, query, focusId]);
+  }, [library, query, focusId, localize]);
 
   return (
     <Screen>
-      <ScreenHeader title={library.title} onBack={() => navigation.goBack()} />
+      <ScreenHeader title={title} onBack={() => navigation.goBack()} />
       <TextInput
         value={query}
         onChangeText={setQuery}
-        placeholder={`Search ${library.title.toLowerCase()}`}
+        placeholder={t(library.searchKey)}
         placeholderTextColor={colors.muted}
         style={styles.search}
-        accessibilityLabel={`Search ${library.title}`}
+        accessibilityLabel={t(library.searchKey)}
       />
       <PageScroll contentContainerStyle={styles.list}>
-        {visible.map((item, index) => (
-          <View key={item.id} style={[styles.card, item.id === focusId && styles.focused]}>
-            <Text style={styles.index}>{String(index + 1).padStart(2, '0')}</Text>
-            <View style={styles.copy}>
-              <Text style={[styles.cardTitle, { fontSize: fontSize + 2 }]}>{item.title}</Text>
-              <Text style={[styles.cardBody, { fontSize, lineHeight: fontSize + 8 }]}>{item.description}</Text>
+        {visible.map((item, index) => {
+          const copy = localize(library.kind, item);
+          return (
+            <View key={item.id} style={[styles.card, item.id === focusId && styles.focused]}>
+              <Text style={styles.index}>{String(index + 1).padStart(2, '0')}</Text>
+              <View style={styles.copy}>
+                <Text style={[styles.cardTitle, { fontSize: fontSize + 2 }]}>{copy.title}</Text>
+                <Text style={[styles.cardBody, { fontSize, lineHeight: fontSize + 8 }]}>{copy.description}</Text>
+              </View>
             </View>
-          </View>
-        ))}
-        {visible.length === 0 ? <Text style={styles.empty}>No matches.</Text> : null}
+          );
+        })}
+        {visible.length === 0 ? <Text style={styles.empty}>{t('empty.matches')}</Text> : null}
       </PageScroll>
     </Screen>
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors) => ({
   search: {
     marginHorizontal: space.md,
     marginBottom: space.sm,

@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { NavigationContainer, DefaultTheme } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
-import { colors } from '../theme';
+import { useColors } from '../theme/useColors';
+import { useI18n } from '../i18n';
 import { useAuth } from '../context/AuthContext';
 import { LoginScreen } from '../screens/LoginScreen';
 import { HomeScreen } from '../screens/HomeScreen';
@@ -20,18 +21,6 @@ import { TokensScreen } from '../screens/TokensScreen';
 const Stack = createStackNavigator();
 const Tab = createBottomTabNavigator();
 
-const navigationTheme = {
-  ...DefaultTheme,
-  colors: {
-    ...DefaultTheme.colors,
-    background: colors.background,
-    card: colors.surface,
-    primary: colors.primary,
-    text: colors.text,
-    border: colors.line,
-  },
-};
-
 const detailScreens = [
   { name: 'SymbolLevel', component: SymbolLevelScreen },
   { name: 'ContentList', component: ContentListScreen },
@@ -42,10 +31,13 @@ const detailScreens = [
 ];
 
 function MainTabs() {
+  const colors = useColors();
+  const { t } = useI18n();
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({
         headerShown: false,
+        tabBarLabel: t(`tab.${route.name}`),
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.muted,
         tabBarStyle: {
@@ -73,6 +65,18 @@ function MainTabs() {
 
 export function AppNavigator() {
   const { user } = useAuth();
+  const colors = useColors();
+  const navigationTheme = useMemo(() => ({
+    ...DefaultTheme,
+    colors: {
+      ...DefaultTheme.colors,
+      background: colors.background,
+      card: colors.surface,
+      primary: colors.primary,
+      text: colors.text,
+      border: colors.line,
+    },
+  }), [colors]);
 
   return (
     <NavigationContainer theme={navigationTheme}>

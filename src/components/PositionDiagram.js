@@ -1,7 +1,8 @@
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import Svg, { Circle, Ellipse, Path, Text as SvgText } from 'react-native-svg';
-import { colors, radius, space } from '../theme';
+import { radius, space } from '../theme';
+import { useColors, useStyles } from '../theme/useColors';
 
 const frontMarks = [
   [1, 100, 20],
@@ -36,7 +37,7 @@ const backMarks = [
 const frontPairs = [[142, 116], [122, 338], [134, 424]];
 const backPairs = [[54, 246], [78, 338], [76, 372], [74, 404], [66, 428]];
 
-function Body() {
+function Body({ colors }) {
   const stroke = colors.primary;
   return (
     <>
@@ -57,13 +58,13 @@ function Body() {
   );
 }
 
-function Dots({ points }) {
+function Dots({ points, colors }) {
   return points.map(([x, y]) => (
     <Circle key={`${x}-${y}`} cx={x} cy={y} r="5" fill={colors.primary} />
   ));
 }
 
-function Marks({ marks, active }) {
+function Marks({ marks, active, colors }) {
   return marks.map(([number, x, y]) => {
     const on = number === active;
     return (
@@ -86,18 +87,20 @@ function Marks({ marks, active }) {
 
 export function PositionDiagram({ side, activeNumber }) {
   const back = side === 'Back';
+  const colors = useColors();
+  const styles = useStyles(makeStyles);
   return (
     <View style={styles.frame}>
       <Svg width="100%" height={360} viewBox="0 0 200 450">
-        <Body />
-        <Dots points={back ? backPairs : frontPairs} />
-        <Marks marks={back ? backMarks : frontMarks} active={activeNumber} />
+        <Body colors={colors} />
+        <Dots points={back ? backPairs : frontPairs} colors={colors} />
+        <Marks marks={back ? backMarks : frontMarks} active={activeNumber} colors={colors} />
       </Svg>
     </View>
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors) => ({
   frame: {
     backgroundColor: colors.surface,
     borderRadius: radius.lg,
