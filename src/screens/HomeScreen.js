@@ -1,5 +1,5 @@
-import { Text, View } from 'react-native';
-import { font, panel, radius, space } from '../theme';
+import { View } from 'react-native';
+import { radius, space } from '../theme';
 import { useColors, useStyles } from '../theme/useColors';
 import { useI18n } from '../i18n';
 import { NavRow, PageScroll, Screen, SectionLabel, TabTitle } from '../components/Screen';
@@ -52,9 +52,6 @@ export function HomeScreen({ navigation }) {
     <Screen withHomeInset>
       <TabTitle kicker={t('kicker.library')} title={t('title.study')} />
       <PageScroll contentContainerStyle={{ paddingBottom: 120 }}>
-        <View style={styles.leadCard}>
-          <Text style={styles.lead}>{t('home.lead')}</Text>
-        </View>
         {sections.map((section) => {
           const tone = tones[section.id];
           return (
@@ -78,23 +75,12 @@ export function HomeScreen({ navigation }) {
   );
 }
 
-const makeStyles = (colors) => ({
+const makeStyles = () => ({
   band: {
     marginHorizontal: space.md,
     marginTop: space.md,
     padding: space.md,
     borderRadius: radius.lg,
     gap: space.sm,
-  },
-  leadCard: {
-    ...panel(colors),
-    marginHorizontal: space.md,
-    marginBottom: space.xs,
-    padding: space.md,
-  },
-  lead: {
-    color: colors.muted,
-    lineHeight: 23,
-    fontFamily: font.text,
   },
 });
