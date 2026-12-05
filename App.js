@@ -1,9 +1,19 @@
-import { View, Text } from 'react-native'
-import React from 'react'
-import Navigator from './Pages/Navigator';
+import React from 'react';
+import { StatusBar } from 'expo-status-bar';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { AuthProvider } from './src/context/AuthContext';
+import { PreferencesProvider } from './src/context/PreferencesContext';
+import { AppNavigator } from './src/navigation/AppNavigator';
 
-const App = () => {
-  return <Navigator />;
+export default function App() {
+  return (
+    <SafeAreaProvider>
+      <StatusBar style="dark" />
+      <AuthProvider>
+        <PreferencesProvider>
+          <AppNavigator />
+        </PreferencesProvider>
+      </AuthProvider>
+    </SafeAreaProvider>
+  );
 }
-
-export default App
