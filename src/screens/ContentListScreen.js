@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Text, TextInput, View } from 'react-native';
+import { Modal, Pressable, ScrollView, Text, TextInput, useWindowDimensions, View } from 'react-native';
 import { font, panel, radius, space } from '../theme';
 import { useColors, useStyles } from '../theme/useColors';
 import { handbook, techniques, treatments } from '../data/content';
@@ -18,11 +18,16 @@ export function ContentListScreen({ navigation, route }) {
   const library = libraries[kind];
   const focusId = route.params?.focusId;
   const [query, setQuery] = useState('');
+  const [selectedId, setSelectedId] = useState(kind === 'techniques' ? focusId || null : null);
+  const { height } = useWindowDimensions();
   const { fontSize } = usePreferences();
   const { t, localize } = useI18n();
   const colors = useColors();
   const styles = useStyles(makeStyles);
   const title = t(library.titleKey);
+  const compact = kind === 'techniques';
+  const selected = compact ? library.items.find((item) => item.id === selectedId) : null;
+  const selectedCopy = selected ? localize(library.kind, selected) : null;
 
   const visible = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -49,18 +54,55 @@ export function ContentListScreen({ navigation, route }) {
       <PageScroll contentContainerStyle={styles.list}>
         {visible.map((item, index) => {
           const copy = localize(library.kind, item);
-          return (
-            <View key={item.id} style={[styles.card, item.id === focusId && styles.focused]}>
+          const cardStyle = [styles.card, compact && styles.cardCompact, item.id === focusId && styles.focused];
+          const body = (
+            <>
               <Text style={styles.index}>{String(index + 1).padStart(2, '0')}</Text>
               <View style={styles.copy}>
-                <Text style={[styles.cardTitle, { fontSize: fontSize + 2 }]}>{copy.title}</Text>
-                <Text style={[styles.cardBody, { fontSize, lineHeight: fontSize + 8 }]}>{copy.description}</Text>
+                <Text style={[styles.cardTitle, { fontSize: fontSize + 2 }, compact && styles.cardTitleCompact]}>{copy.title}</Text>
+                {compact ? null : (
+                  <Text style={[styles.cardBody, { fontSize, lineHeight: fontSize + 8 }]}>{copy.description}</Text>
+                )}
               </View>
-            </View>
+            </>
+          );
+          if (!compact) {
+            return (
+              <View key={item.id} style={cardStyle}>
+                {body}
+              </View>
+            );
+          }
+          return (
+            <Pressable
+              key={item.id}
+              style={cardStyle}
+              onPress={() => setSelectedId(item.id)}
+              accessibilityRole="button"
+              accessibilityLabel={copy.title}
+            >
+              {body}
+            </Pressable>
           );
         })}
         {visible.length === 0 ? <Text style={styles.empty}>{t('empty.matches')}</Text> : null}
       </PageScroll>
+      <Modal visible={Boolean(selectedCopy)} transparent animationType="fade" onRequestClose={() => setSelectedId(null)}>
+        <View style={styles.backdrop}>
+          <Pressable style={styles.backdropHit} onPress={() => setSelectedId(null)} accessibilityLabel={t('close')} />
+          {selectedCopy ? (
+            <View style={[styles.sheet, { maxHeight: Math.round(height * 0.82) }]}>
+              <Text style={[styles.sheetTitle, { fontSize: fontSize + 4 }]}>{selectedCopy.title}</Text>
+              <ScrollView style={{ maxHeight: Math.max(160, Math.round(height * 0.82) - 132) }} contentContainerStyle={styles.sheetBody}>
+                <Text style={[styles.cardBody, { fontSize, lineHeight: fontSize + 8 }]}>{selectedCopy.description}</Text>
+              </ScrollView>
+              <Pressable style={styles.close} onPress={() => setSelectedId(null)} accessibilityRole="button" accessibilityLabel={t('close')}>
+                <Text style={styles.closeLabel}>{t('close')}</Text>
+              </Pressable>
+            </View>
+          ) : null}
+        </View>
+      </Modal>
     </Screen>
   );
 }
@@ -89,6 +131,12 @@ const makeStyles = (colors) => ({
     marginBottom: space.sm,
     gap: space.sm,
   },
+  cardCompact: {
+    alignItems: 'center',
+    paddingVertical: 10,
+    paddingHorizontal: space.md,
+    marginBottom: 8,
+  },
   index: {
     width: 28,
     color: colors.primary,
@@ -97,6 +145,33 @@ const makeStyles = (colors) => ({
   },
   copy: { flex: 1 },
   cardTitle: { color: colors.text, fontWeight: '700', marginBottom: space.xs },
+  cardTitleCompact: { marginBottom: 0 },
   cardBody: { color: colors.muted },
   empty: { textAlign: 'center', color: colors.muted, marginTop: space.lg },
+  backdrop: {
+    flex: 1,
+    backgroundColor: 'rgba(28, 23, 18, 0.46)',
+    justifyContent: 'center',
+    padding: space.md,
+  },
+  backdropHit: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 },
+  sheet: {
+    ...panel(colors),
+    alignSelf: 'center',
+    width: '100%',
+    maxWidth: 560,
+    padding: space.md,
+    zIndex: 1,
+  },
+  sheetTitle: { color: colors.text, fontWeight: '700', marginBottom: space.sm },
+  sheetBody: { paddingBottom: space.sm },
+  close: {
+    alignSelf: 'flex-end',
+    marginTop: space.sm,
+    backgroundColor: colors.primary,
+    borderRadius: radius.md,
+    paddingHorizontal: space.md,
+    paddingVertical: 10,
+  },
+  closeLabel: { color: colors.onPrimary, fontWeight: '700', fontFamily: font.text },
 });
