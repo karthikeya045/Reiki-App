@@ -43,7 +43,6 @@ export function SettingsScreen() {
             ]}
           />
           <Text style={styles.rowTitle}>{t('settings.language')}</Text>
-          <Text style={styles.rowDetail}>{t('settings.languageDetail')}</Text>
           <ChoiceRow
             value={language}
             onChange={setLanguage}
