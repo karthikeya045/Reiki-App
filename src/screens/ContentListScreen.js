@@ -1,10 +1,10 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Modal, Pressable, ScrollView, Text, TextInput, useWindowDimensions, View } from 'react-native';
 import { font, panel, radius, space } from '../theme';
 import { useColors, useStyles } from '../theme/useColors';
 import { handbook, techniques, treatments } from '../data/content';
 import { usePreferences } from '../context/PreferencesContext';
-import { useI18n } from '../i18n';
+import { localizeRecord, useI18n } from '../i18n';
 import { PageScroll, Screen, ScreenHeader } from '../components/Screen';
 
 const libraries = {
@@ -19,15 +19,22 @@ export function ContentListScreen({ navigation, route }) {
   const focusId = route.params?.focusId;
   const [query, setQuery] = useState('');
   const [selectedId, setSelectedId] = useState(kind === 'techniques' ? focusId || null : null);
+  const [showOtherLanguage, setShowOtherLanguage] = useState(false);
   const { height } = useWindowDimensions();
   const { fontSize } = usePreferences();
-  const { t, localize } = useI18n();
+  const { language, t, localize } = useI18n();
   const colors = useColors();
   const styles = useStyles(makeStyles);
   const title = t(library.titleKey);
   const compact = kind === 'techniques';
   const selected = compact ? library.items.find((item) => item.id === selectedId) : null;
-  const selectedCopy = selected ? localize(library.kind, selected) : null;
+  const popupLanguage = showOtherLanguage ? (language === 'te' ? 'en' : 'te') : language;
+  const selectedCopy = selected ? localizeRecord(library.kind, selected, popupLanguage) : null;
+  const otherLanguageLabel = language === 'te' ? 'English' : 'Telugu';
+
+  useEffect(() => {
+    setShowOtherLanguage(false);
+  }, [selectedId]);
 
   const visible = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -93,12 +100,26 @@ export function ContentListScreen({ navigation, route }) {
           {selectedCopy ? (
             <View style={[styles.sheet, { maxHeight: Math.round(height * 0.82) }]}>
               <Text style={[styles.sheetTitle, { fontSize: fontSize + 4 }]}>{selectedCopy.title}</Text>
-              <ScrollView style={{ maxHeight: Math.max(160, Math.round(height * 0.82) - 132) }} contentContainerStyle={styles.sheetBody}>
+              <ScrollView style={{ maxHeight: Math.max(160, Math.round(height * 0.82) - 148) }} contentContainerStyle={styles.sheetBody}>
                 <Text style={[styles.cardBody, { fontSize, lineHeight: fontSize + 8 }]}>{selectedCopy.description}</Text>
               </ScrollView>
-              <Pressable style={styles.close} onPress={() => setSelectedId(null)} accessibilityRole="button" accessibilityLabel={t('close')}>
-                <Text style={styles.closeLabel}>{t('close')}</Text>
-              </Pressable>
+              <View style={styles.sheetFooter}>
+                <Pressable
+                  style={styles.langToggle}
+                  onPress={() => setShowOtherLanguage((value) => !value)}
+                  accessibilityRole="checkbox"
+                  accessibilityState={{ checked: showOtherLanguage }}
+                  accessibilityLabel={otherLanguageLabel}
+                >
+                  <View style={[styles.langBox, showOtherLanguage && styles.langBoxOn]}>
+                    {showOtherLanguage ? <Text style={styles.langMark}>✓</Text> : null}
+                  </View>
+                  <Text style={styles.langLabel}>{otherLanguageLabel}</Text>
+                </Pressable>
+                <Pressable style={styles.close} onPress={() => setSelectedId(null)} accessibilityRole="button" accessibilityLabel={t('close')}>
+                  <Text style={styles.closeLabel}>{t('close')}</Text>
+                </Pressable>
+              </View>
             </View>
           ) : null}
         </View>
@@ -165,9 +186,33 @@ const makeStyles = (colors) => ({
   },
   sheetTitle: { color: colors.text, fontWeight: '700', marginBottom: space.sm },
   sheetBody: { paddingBottom: space.sm },
-  close: {
-    alignSelf: 'flex-end',
+  sheetFooter: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
     marginTop: space.sm,
+    gap: space.sm,
+  },
+  langToggle: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingVertical: 6,
+    paddingRight: space.sm,
+  },
+  langBox: {
+    width: 22,
+    height: 22,
+    borderRadius: 11,
+    borderWidth: 2,
+    borderColor: colors.primary,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  langBoxOn: { backgroundColor: colors.primary },
+  langMark: { color: colors.onPrimary, fontSize: 13, fontWeight: '700', lineHeight: 16 },
+  langLabel: { color: colors.text, fontFamily: font.text, fontWeight: '700' },
+  close: {
     backgroundColor: colors.primary,
     borderRadius: radius.md,
     paddingHorizontal: space.md,
