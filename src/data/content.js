@@ -54,7 +54,7 @@ export const techniques = [
     id: 'attitude-of-gratitude',
     title: "2. Prayer (Attitude of Gratitude)",
     description:
-      "Thanks to Reiki = thanks to Reiki.\nThanks to Dr. Mikao Usui = thanks to Dr. Mikao Usui.\nThanks to Dr. Chijiro Hayashi = thanks to Dr. Chijiro Hayashi.\nThanks to Dr. Hawayo Takata = thanks to Dr. Hawayo Takata.\nThanks to my God Lord Sree Krishna Bhagavan = thanks to my chosen deity, Sri Krishna Bhagavan.\nThanks to My Parents & My Family Members = thanks to my parents and to the members of my family.\nThanks to all my Gurus & Reiki Symbols = thanks to all my gurus, and to all the Reiki symbols.\nThanks to my Self = thanks to my body.\nThanks to the Patient = say the patient's name and give thanks.\nThanks to Reiki = thanks to Reiki.",
+      "Thanks to Reiki. \nThanks to Dr. Mikao Usui.\nThanks to Dr. Chijiro Hayashi.\n Thanks to Dr. Hawayo Takata.\nThanks to my God Lord Sree Krishna Bhagavan.\nThanks to My Parents & My Family Members.\nThanks to all my Gurus & Reiki Symbols.\nThanks to my Self.\nThanks to the Patient.\nThanks to Reiki.",
   },
   {
     id: 'reiki-rules',
