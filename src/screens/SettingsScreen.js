@@ -90,7 +90,6 @@ export function SettingsScreen() {
             onDecrease={() => setFontSize(fontSize - 1)}
             onIncrease={() => setFontSize(fontSize + 1)}
           />
-          <Text style={[styles.preview, { fontSize }]}>{t('settings.preview')}</Text>
         </View>
 
         <SectionLabel>{t('settings.account')}</SectionLabel>
